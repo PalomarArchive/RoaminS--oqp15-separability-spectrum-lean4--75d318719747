@@ -2,7 +2,7 @@ module
 /- Copyright 2026 Romain Kocupyr <rkocupyr@gmail.com>
 SPDX-License-Identifier: Apache-2.0 -/
 public import OQP15
-public import OQP15.FilterExample
+public import OQP15.TrueSinkhorn
 public import OQP15.Sharpness
 public import OQP15.Rigidity
 public import OQP15.PurityContact

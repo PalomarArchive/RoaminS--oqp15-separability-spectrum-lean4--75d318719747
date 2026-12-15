@@ -4,8 +4,8 @@ version: "v0.4"
 project:
   name: "Matrix-Level Results on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4"
   description: >-
-    Machine-checked Lean 4 (v4.36.0, Mathlib fc4f59e5, 362 module files, 93,993 lines)
-    formalization unconditionally certifying 13 flagship matrix-level theorems on Open Quantum
+    Machine-checked Lean 4 (v4.36.0, Mathlib fc4f59e5, 362 module files, 96,897 lines)
+    formalization unconditionally certifying 14 flagship matrix-level theorems on Open Quantum
     Problem 15 (separability from spectrum) built directly on the six verbatim definitions
     IsDensityMatrix, partialTranspose, IsPPT, IsSeparable, IsAbsolutelySeparable, and
     IsAbsolutelyPPT from google-deepmind/formal-conjectures
@@ -31,8 +31,13 @@ project:
     (11) contact_triangle_no_bp_witness_3x3 uniformly excluding the 10^-5-thickened contact
     witness triangle conv{w^(5), v^(7), v^(8)} for arbitrary eigenbases via a 12-point exact
     Gaussian quadrature and 105 positive degree-5 Bernstein coefficients;
-    and (12)-(13) universal linear (rank K <= M) and superlinear (r * B_p(r) <= M^2, scaling
-    Omega(M^2/log N), up to r = 787 in 100x100) witness defect-rank exclusions for all 3 <= N <= M.
+    (12)-(13) universal linear (rank K <= M) and superlinear (r * B_p(r) <= M^2, scaling
+    Omega(M^2/log N), up to r = 787 in 100x100) witness defect-rank exclusions for all 3 <= N <= M;
+    and (14) sinkhorn_balanced_breaks_appt_3x3 certifying in Lean an explicit exact-rational
+    invertible diagonal filter A kron B mapping an absolutely separable Gurvits-Barnum state
+    (purity 87484517/701879049 < 1/8) to a separable state sigma with exact balanced maximally
+    mixed marginals Tr_B(sigma) = Tr_A(sigma) = (1/3) I_3 that fails IsAbsolutelyPPT (quadratic
+    form -28/375 under an exact rational orthogonal 3-4-5 rotation).
     The general Open Quantum Problem 15 conjecture remains open for arbitrary ranks and dimensions.
   authors:
     - "Romain Kocupyr"
@@ -138,7 +143,7 @@ automation:
   tool_setup: >-
     Multi-campaign discovery (v1-v8), independent dual-agent adversarial verification, exact
     integer interval compression into 48 independent parallel Lean 4.36.0 sectors (19,455 leaves,
-    149,633 quadratic tests, zero native_decide), 362 P1 module files (93,993 lines), cold full
+    149,633 quadratic tests, zero native_decide), 362 P1 module files (96,897 lines), cold full
     rebuild (11m35s), canonical axiom audit, and comparator verification directed by Romain
     Kocupyr using Antigravity (Gemini) and Astra (Codex).
 
@@ -147,7 +152,7 @@ review:
 
 scope:
   summary: >-
-    Unconditionally certifies 13 matrix-level comparator declarations in Lean 4 v4.36.0
+    Unconditionally certifies 14 matrix-level comparator declarations in Lean 4 v4.36.0
     (Challenge.lean / Solution.lean) under namespace OpenQuantumProblem15 on the six verbatim
     definitions from FormalConjectures/OpenQuantumProblems/15.lean:
     purity_beyond_gurvits_barnum, singular_pt_separable, appt_entangled_interior_gap,
@@ -155,19 +160,18 @@ scope:
     rank_two_two_level_as_3x3, rank_two_two_level_not_appt_gt_sqrt2,
     canonical_plane_unique_supporting_witness, rank_two_critical_spectral_nbhd_as,
     contact_triangle_no_bp_witness_3x3, appt_witness_nonneg_of_defect_rank_le_max,
-    and appt_witness_nonneg_superlinear.
+    appt_witness_nonneg_superlinear, and sinkhorn_balanced_breaks_appt_3x3.
     Does not resolve the general Open Quantum Problem 15 conjecture (IsAbsolutelyPPT <->
     IsAbsolutelySeparable) for arbitrary ranks and dimensions. Theorem 3 does not assert the
     existence of entangled APPT states. Theorem 5 reuses the ported OQP15/GB/ Frobenius bound
     (Antony Lewis MIT / Wentao Li PALOMAR-2026-12-08-000017), and five ported OQP15/GB/ files
-    retain their upstream linter.unusedSectionVars false option. OQP15/FilterExample.lean
-    remains in the repository as an auxiliary non-compared module (excluded from
-    Challenge.lean/comparator.json because its arbitrary-filter example does not impose
-    balanced Sinkhorn marginals; the balanced-marginal Sinkhorn example is checked only in
-    deliverable/verify_matrix_cert.py outside Lean). Zero sorry_count and empty axioms refer
-    specifically to the 361 checked proof modules (Solution.lean, OQP15.lean, OQP15/**/*.lean),
-    which compile with zero warnings and zero native_decide; Challenge.lean intentionally
-    contains 13 deliberate sorry stubs as the Palomar comparator audit surface.
+    retain their upstream linter.unusedSectionVars false option. Theorem 14
+    (sinkhorn_balanced_breaks_appt_3x3 in OQP15/TrueSinkhorn.lean) formally enforces both
+    exact marginal-balancing equations Tr_B(sigma) = (1/3) I_3 and Tr_A(sigma) = (1/3) I_3 inside
+    the Lean kernel without claiming iterative Sinkhorn convergence. Zero sorry_count and empty
+    axioms refer specifically to the 361 checked proof modules (Solution.lean, OQP15.lean,
+    OQP15/**/*.lean), which compile with zero warnings and zero native_decide; Challenge.lean
+    intentionally contains 14 deliberate sorry stubs as the Palomar comparator audit surface.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []

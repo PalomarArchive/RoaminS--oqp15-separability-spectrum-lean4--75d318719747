@@ -1,11 +1,11 @@
 {
   "ok": true,
-  "lean_root": "/content/math_work/fc_oqp15_matrix_cert_v1_work/lean_project",
+  "lean_root": "/content/math_work/oqp15_true_sinkhorn_sync_work/lean_project",
   "warm_mode": true,
   "warm_cache_hit": true,
   "sync_stats": {
     "changed": 0,
-    "unchanged": 988,
+    "unchanged": 367,
     "removed": 0
   },
   "targets": [],
@@ -80,12 +80,12 @@
       "Classical.choice",
       "Quot.sound"
     ],
-    "OpenQuantumProblem15.sinkhorn_breaks_appt_3x3": [
+    "OpenQuantumProblem15.sinkhorn_balanced_breaks_appt_3x3": [
       "propext",
       "Classical.choice",
       "Quot.sound"
     ]
   },
   "bad_axioms": {},
-  "elapsed_seconds": 684.93
+  "elapsed_seconds": 696.64
 }

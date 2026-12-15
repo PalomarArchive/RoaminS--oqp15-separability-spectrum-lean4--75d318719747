@@ -14,7 +14,8 @@
     "OpenQuantumProblem15.rank_two_critical_spectral_nbhd_as",
     "OpenQuantumProblem15.contact_triangle_no_bp_witness_3x3",
     "OpenQuantumProblem15.appt_witness_nonneg_of_defect_rank_le_max",
-    "OpenQuantumProblem15.appt_witness_nonneg_superlinear"
+    "OpenQuantumProblem15.appt_witness_nonneg_superlinear",
+    "OpenQuantumProblem15.sinkhorn_balanced_breaks_appt_3x3"
   ],
   "permitted_axioms": [
     "propext",

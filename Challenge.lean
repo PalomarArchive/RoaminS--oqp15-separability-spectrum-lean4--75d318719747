@@ -234,4 +234,18 @@ theorem appt_witness_nonneg_superlinear {N M p r : ℕ}
     (hrank : Module.finrank ℂ (LinearMap.range K.mulVecLin) ≤ r) :
     0 ≤ (W * ρ).trace.re := by sorry
 
+/-- 14. Explicit rational counterexample proving invertible local Sinkhorn marginal balancing
+(`Tr_B(σ) = Tr_A(σ) = (1/3) I_3`) can map an absolutely separable Gurvits–Barnum state to a
+separable state that fails `IsAbsolutelyPPT` (OQP15/TrueSinkhorn.lean). -/
+theorem sinkhorn_balanced_breaks_appt_3x3 :
+    ∃ (ρ : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ)
+      (A B : Matrix (Fin 3) (Fin 3) ℂ),
+      IsDensityMatrix ρ ∧ IsAbsolutelySeparable ρ ∧ IsAbsolutelyPPT ρ ∧
+      A.det ≠ 0 ∧ B.det ≠ 0 ∧
+      let σ := (((A ⊗ₖ B) * ρ * star (A ⊗ₖ B)).trace)⁻¹ • ((A ⊗ₖ B) * ρ * star (A ⊗ₖ B))
+      IsDensityMatrix σ ∧
+      (∀ i j : Fin 3, (∑ k : Fin 3, σ (i, k) (j, k)) = if i = j then (1 / 3 : ℂ) else 0) ∧
+      (∀ i j : Fin 3, (∑ k : Fin 3, σ (k, i) (k, j)) = if i = j then (1 / 3 : ℂ) else 0) ∧
+      IsSeparable σ ∧ ¬ IsAbsolutelyPPT σ := by sorry
+
 end OpenQuantumProblem15

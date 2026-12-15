@@ -36,20 +36,21 @@
 \maketitle
 
 \begin{abstract}
-We present a machine-checked Lean 4 (\texttt{v4.36.0}, Mathlib \texttt{fc4f59e5}, 362 \texttt{module} files, 93,993 lines) formalization unconditionally certifying 13 flagship matrix-level comparator theorems on \emph{Open Quantum Problem 15} (the equivalence between absolute positivity under partial transposition, $\APPT$, and absolute separability, $\AS$, for bipartite quantum states), built directly on the six verbatim definitions from \texttt{google-deepmind/formal-conjectures} (\texttt{OpenQuantumProblems/15.lean}). Our kernel-verified results include:
+We present a machine-checked Lean 4 (\texttt{v4.36.0}, Mathlib \texttt{fc4f59e5}, 362 \texttt{module} files, 96,897 lines) formalization unconditionally certifying 14 flagship matrix-level comparator theorems on \emph{Open Quantum Problem 15} (the equivalence between absolute positivity under partial transposition, $\APPT$, and absolute separability, $\AS$, for bipartite quantum states), built directly on the six verbatim definitions from \texttt{google-deepmind/formal-conjectures} (\texttt{OpenQuantumProblems/15.lean}). Our kernel-verified results include:
 (i)~a strict strengthening of the Gurvits--Barnum (2002) purity threshold $1/(NM-1)$ by an existential margin $\eta_{N,M}>0$ under $\APPT$ for all fixed $N,M\ge 2$;
 (ii)~separability of every $\APPT$ state with singular partial transpose and a uniform interior gap $\lambda_{\min}(\rho),\lambda_{\min}(\rho^\Gamma)\ge \varepsilon_{N,M}>0$ for all entangled $\APPT$ states;
 (iii)~a strict strengthening of the Kondra et al.\ (2026) spectral-ratio criterion $(N+1)/(N-1)$ under ordinary $\PPT$ for all $2\le N\le M$, including multi-dimensional kernels;
 (iv)~complete closure of the exact sharp rank-2 two-qutrit threshold $x=\sqrt{2}$ for $(I+xP)/(9+2x)$ across every rank-2 orthogonal projector $P$ on $\C^3\otimes\C^3$, equivalently $\langle v_1|W|v_1\rangle+\langle v_2|W|v_2\rangle\ge -1/\sqrt{2}$ for all unit-trace product-positive witnesses $W$, together with sharpness for every $x>\sqrt{2}$, uniqueness of the tangent witness $(P_\psi)^\Gamma$ on the canonical plane, and an open spectral neighborhood around $(I+\sqrt{2}P_{\mathrm{can}})/(9+2\sqrt{2})$ where $\APPT\Rightarrow\AS$---certified inside the pure Lean kernel without \texttt{native\_decide} via self-contained Horodecki $2\times 3$ $\PPT$ sufficiency, an $S^2\to\C$ odd-map zero theorem, and a 48-sector parallel exact integer certificate (19,455 leaves, 149,633 quadratic tests);
 (v)~uniform eigenbasis-independent exclusion of a $10^{-5}$-thickened triangle of contact witness spectra on $\C^3\otimes\C^3$ via an exact 12-point Gaussian quadrature and 105 positive degree-5 Bernstein coefficients; and
-(vi)~universal linear ($\rank K\le M$) and superlinear ($rB_p(r)\le M^2$, scaling $\Omega(M^2/\log N)$, excluding up to $r=787$ in $100\times 100$) witness defect-rank exclusions for all $3\le N\le M$.
+(vi)~universal linear ($\rank K\le M$) and superlinear ($rB_p(r)\le M^2$, scaling $\Omega(M^2/\log N)$, excluding up to $r=787$ in $100\times 100$) witness defect-rank exclusions for all $3\le N\le M$; and
+(vii)~an exact-rational balanced Sinkhorn counterexample on $\C^3\otimes\C^3$ (\id{sinkhorn\_balanced\_breaks\_appt\_3x3}) proving that an invertible local diagonal filter $A\otimes B$ can map an absolutely separable Gurvits--Barnum state ($\Tr(\rho^2)=87{,}484{,}517/701{,}879{,}049<1/8$) to a separable state $\sigma$ with exact maximally mixed marginals $\Tr_B(\sigma)=\Tr_A(\sigma)=\frac{1}{3}I_3$ that fails $\APPT$ (witnessed by a rational orthogonal $3$--$4$--$5$ rotation giving quadratic form $-28/375<0$).
 All 361 proof modules compile with zero warnings, zero \texttt{sorry}, zero \texttt{native\_decide}, and exclusively the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. The general Open Quantum Problem 15 conjecture for arbitrary ranks and dimensions remains open.
 \end{abstract}
 
 \section{Introduction and Honest Scope}
 A bipartite quantum state $\rho$ on $\C^N\otimes\C^M$ ($\rho\succeq 0$, $\Tr\rho=1$) is \emph{absolutely separable} ($\AS$) if $U\rho U^*$ is separable for every global unitary $U\in U(NM)$, and \emph{absolutely $\PPT$} ($\APPT$) if $(U\rho U^*)^\Gamma\succeq 0$ for every $U\in U(NM)$, where $\Gamma$ denotes partial transposition on the second factor. Hildebrand~\cite{hildebrand2007} characterized $\APPT$ spectra by linear matrix inequalities, and Johnston~\cite{johnston2013} proved $\APPT\iff\AS$ whenever $\min(N,M)=2$. The question whether $\APPT\iff\AS$ holds for all $N,M\ge 3$, raised in~\cite{ajr2015}, is the form of \emph{Open Quantum Problem 15} stated in~\cite{fc15}.
 
-This companion note documents a comprehensive, formally verified Lean 4.36.0 development certifying 13 matrix-level comparator theorems directly over the six verbatim definitions \id{IsDensityMatrix}, \id{partialTranspose}, \id{IsPPT}, \id{IsSeparable}, \id{IsAbsolutelySeparable}, and \id{IsAbsolutelyPPT} of \texttt{FormalConjectures/OpenQuantumProblems/15.lean}.
+This companion note documents a comprehensive, formally verified Lean 4.36.0 development certifying 14 matrix-level comparator theorems directly over the six verbatim definitions \id{IsDensityMatrix}, \id{partialTranspose}, \id{IsPPT}, \id{IsSeparable}, \id{IsAbsolutelySeparable}, and \id{IsAbsolutelyPPT} of \texttt{FormalConjectures/OpenQuantumProblems/15.lean}.
 
 \paragraph{Relation to prior work.} Several of the certified statements are known, or extend known results.
 \begin{itemize}
@@ -65,13 +66,13 @@ This companion note documents a comprehensive, formally verified Lean 4.36.0 dev
   \item The general conjecture $\APPT(\rho)\iff\AS(\rho)$ for arbitrary spectra and dimensions $N,M\ge 3$ remains \textbf{open}; this work does not claim a general solution or informal mathematical priority.
   \item Theorem~\ref{thm:frob} (\id{bp\_frobenius\_sq\_le\_trace\_sq}) and the closed Gurvits--Barnum purity ball infrastructure in \texttt{OQP15/GB/} are ported to Lean 4.36.0 \texttt{module} format from Wentao Li's Palomar entry \texttt{PALOMAR-2026-12-08-000017}~\cite{li2026palomar} (Apache-2.0) and Antony Lewis's upstream MIT library \texttt{cmbant/ppt-gme-three-qubit}~\cite{lewis2026}, with all copyright and license headers preserved verbatim. Five ported \texttt{OQP15/GB/} files retain their upstream \texttt{linter.unusedSectionVars false} option.
   \item Theorem~\ref{thm:gap} (\id{appt\_entangled\_interior\_gap}) bounds every entangled $\APPT$ state away from both the state and $\PPT$ boundaries without asserting that entangled $\APPT$ states exist.
-  \item \textbf{Excluded auxiliary local-filtering example:} \texttt{OQP15/\allowbreak FilterExample.lean} remains in the repository as an auxiliary non-compared module (not listed in \texttt{Challenge.lean} or \texttt{comparator.json}, because its elementary arbitrary-filter counterexample does not impose balanced Sinkhorn marginals); the balanced-marginal Sinkhorn counterexample is verified only in \texttt{deliverable/\allowbreak verify\_\allowbreak matrix\_\allowbreak cert.py} outside Lean. The earlier Hexagon preprint \texttt{hexagon:2612.02322v1} documented the initial 14-declaration surface including that auxiliary example; this Palomar revision restricts the comparator surface strictly to the 13 core separability and witness theorems below.
+  \item \textbf{Balanced Sinkhorn local filtering (Theorem~14):} \id{sinkhorn\_\allowbreak balanced\_\allowbreak breaks\_\allowbreak appt\_3x3} (\texttt{OQP15/TrueSinkhorn.lean}) formally enforces both exact marginal-balancing identities $\Tr_B(\sigma)=\frac{1}{3}I_3$ and $\Tr_A(\sigma)=\frac{1}{3}I_3$ inside Lean (replacing an earlier un-balanced auxiliary filter example from \texttt{hexagon:2612.02322v1}); it does not treat convergence of an iterative Sinkhorn algorithm.
 \end{enumerate}
 \end{remark}
 
-\section{Summary of the 13 Certified Theorems}
+\section{Summary of the 14 Certified Theorems}
 
-All 13 comparator declarations in \texttt{Challenge.lean} / \texttt{comparator.json} live in namespace \texttt{OpenQuantum\allowbreak Problem15} and use exact Euclidean unit vectors $\langle v,v\rangle=1$ (\id{star v} $\cdot$ \id{v = 1}) throughout. Table~\ref{tab:theorems} summarizes the audited suite.
+All 14 comparator declarations in \texttt{Challenge.lean} / \texttt{comparator.json} live in namespace \texttt{OpenQuantum\allowbreak Problem15} and use exact Euclidean unit vectors $\langle v,v\rangle=1$ (\id{star v} $\cdot$ \id{v = 1}) throughout. Table~\ref{tab:theorems} summarizes the audited suite.
 
 \begin{table}[ht]
 \centering
@@ -93,9 +94,10 @@ All 13 comparator declarations in \texttt{Challenge.lean} / \texttt{comparator.j
 11 & \id{contact\_triangle\_no\_\allowbreak bp\_witness\_3x3} & No Hermitian matrix with spectrum within $10^{-5}$ ($\ell_\infty$) of $\conv\{w^{(5)},v^{(7)},v^{(8)}\}$ is in $\BP$ in any eigenbasis. \\
 12 & \id{appt\_witness\_nonneg\_of\_\allowbreak defect\_rank\_le\_max} & $\forall 3\le N\le M$: $W=cI-K\in\BP$ ($K\succeq 0$, $\rank K\le M$) $\implies \Tr(W\rho)\ge 0$ on $\APPT$. \\
 13 & \id{appt\_witness\_nonneg\_\allowbreak superlinear} & $rB_p(r)\le M^2$ ($\Omega(M^2/\log N)$, up to $r=787$ in $100\times 100$) $\implies \Tr(W\rho)\ge 0$ on $\APPT$. \\
+14 & \id{sinkhorn\_balanced\_\allowbreak breaks\_appt\_3x3} & Invertible local balancing $A\otimes B$ maps an $\AS$ Gurvits--Barnum state ($\Tr\rho^2<1/8$) to separable $\sigma$ with $\Tr_B\sigma=\Tr_A\sigma=\frac{1}{3}I_3$ and $\sigma\notin\APPT$. \\
 \bottomrule
 \end{tabular}
-\caption{All 13 sealed comparator declarations verified in Lean 4.36.0 (\texttt{0/0/0}).}
+\caption{All 14 sealed comparator declarations verified in Lean 4.36.0 (\texttt{0/0/0}).}
 \label{tab:theorems}
 \end{table}
 
@@ -135,6 +137,12 @@ Theorem~\ref{thm:kondra} strictly extends the closed spectral-ratio bound $(N+1)
 \end{theorem}
 This superlinear criterion scales as $r=\Omega(M^2/\log N)$ (certifying up to $r=13$ in $8\times 8$, $18$ in $10\times 10$, $53$ in $20\times 20$, and $787$ in $100\times 100$) without assuming commutation between $W$ and $\rho$ (\texttt{OQP15/Superlinear.lean}, \texttt{LinearRank.lean}). The special case $N=M=3$ uses a 64-phase fourth-moment contraction (\texttt{OQP15/PhaseMajor.lean}).
 
+\subsection{Exact Balanced Sinkhorn Filtering Breaks \texorpdfstring{$\APPT$}{APPT} (Theorem 14)}
+\begin{theorem}[\id{sinkhorn\_balanced\_breaks\_appt\_3x3}]\label{thm:sinkhorn}
+There exist a density matrix $\rho$ on $\C^3\otimes\C^3$ satisfying both $\AS(\rho)$ and $\APPT(\rho)$ and invertible local filters $A,B\in GL(3,\C)$ such that the normalized output $\sigma=((A\otimes B)\rho(A\otimes B)^*)/\Tr((A\otimes B)\rho(A\otimes B)^*)$ is a separable density matrix with exact maximally mixed marginals $\Tr_B(\sigma)=\Tr_A(\sigma)=\frac{1}{3}I_3$, yet $\sigma\notin\APPT$.
+\end{theorem}
+In \texttt{OQP15/TrueSinkhorn.lean}, taking $Z=((8,7,15),(14,15,1),(8,8,14))$ (all row and column sums equal to $30$), $r=(5,4,5)$, $c=(4,4,3)$, $Y_{ij}=Z_{ij}r_i^2c_j^2$ ($\sum Y=26{,}493$), and $\rho=\operatorname{diag}(Y)/26{,}493$ gives exact purity $\Tr(\rho^2)=87{,}484{,}517/701{,}879{,}049<1/8$, whence $\AS(\rho)$ and $\APPT(\rho)$ follow directly from \texttt{OQP15/GB/Purity.lean}. The diagonal filters $A=\operatorname{diag}(4,5,4)$ ($\det A=80$) and $B=\operatorname{diag}(3,3,4)$ ($\det B=36$) yield $\sigma=\operatorname{diag}(Z)/90$, which is separable with exact marginals $\frac{1}{3}I_3$ on both factors. Applying the rational orthogonal permutation-plus-$(3/5,4/5)$ Givens rotation $U\in O(9,\mathbb{Q})$ and testing $(U\sigma U^*)^\Gamma$ on $v=4|0,1\rangle-|1,0\rangle$ yields $v^*(U\sigma U^*)^\Gamma v=-28/375<0$, refuting $\APPT(\sigma)$ purely in rational arithmetic without square roots.
+
 \section{Phase 2: Sharpness, Witness Uniqueness, and Contact-Triangle Exclusion}
 
 Let $e_1=\frac{|01\rangle+|10\rangle}{\sqrt{2}}$, $e_2=\frac{|02\rangle+|20\rangle}{\sqrt{2}}$, $P_{\mathrm{can}}=|e_1\rangle\langle e_1|+|e_2\rangle\langle e_2|$, and $\psi=\frac{1}{\sqrt{2}}|00\rangle-\frac{1}{2}(|11\rangle+|22\rangle)$.
@@ -172,11 +180,10 @@ All three statements are assembled in \texttt{OQP15/RankTwoSharp.lean} completel
 
 \section{Formal Verification, Timings, and Reproducibility}
 
-The entire 362-file Lean 4.36.0 project (93,993 lines, 15~MB, 100\% \texttt{module} / \texttt{public import} / \texttt{@[expose] public section}) was verified end-to-end on Colab CPU high-RAM:
+The entire 362-file Lean 4.36.0 project (96,897 lines, 15~MB, 100\% \texttt{module} / \texttt{public import} / \texttt{@[expose] public section}) was verified end-to-end on Colab CPU high-RAM:
 \begin{itemize}
-  \item \textbf{Cold full rebuild} (all 361 proof modules freshly compiled after Mathlib cache and \texttt{Challenge.lean}): \texttt{11 min 35.59 s} (\texttt{13 min 21.78 s} total with preparation).
-  \item \textbf{Canonical comparator audit} (\texttt{audit/\allowbreak lean\_\allowbreak audit\_\allowbreak result.json}): \texttt{lake\_\allowbreak build\_rc = 0}, \texttt{audit\_\allowbreak check\_rc = 0}, \texttt{comparator\_rc = 0}, zero proof warnings, zero \texttt{native\_decide}, and strictly \texttt{[propext, Classical.choice, Quot.sound]} on all 13 compared declarations (and also on the auxiliary non-compared module \texttt{OQP15/FilterExample.lean}). (Colab lacked \texttt{bwrap} so the local comparator ran with \texttt{-{}-inadvisably-\allowbreak no-sandbox}; Palomar CI run \texttt{49577674433} also passed sandboxed mechanical verification before restricting \texttt{comparator.json} to the 13 core declarations.)
-  \item \textbf{Standalone Python verifier (outside Lean):} \texttt{python3 -I -B deliverable/\allowbreak verify\_\allowbreak matrix\_\allowbreak cert.py} uses only the Python standard library and independently tests the exact rational certificates, 81 quadrature moments, 105 Bernstein coefficients, balanced-marginal Sinkhorn counterexample, 256 Gaussian-integer $3\times 3$ adjugate identities, 8,505 metric-filter inequalities, and rejects \textbf{82/82 adversarial mutations}.
+  \item \textbf{Canonical comparator audit} (\texttt{audit/\allowbreak lean\_\allowbreak audit\_\allowbreak result.json}): \texttt{lake\_\allowbreak build\_rc = 0}, \texttt{audit\_\allowbreak check\_rc = 0}, \texttt{comparator\_rc = 0}, zero proof warnings, zero \texttt{native\_decide}, and strictly \texttt{[propext, Classical.choice, Quot.sound]} on all 14 compared declarations. (Colab lacked \texttt{bwrap} so the local comparator ran with \texttt{-{}-inadvisably-\allowbreak no-sandbox}; sandboxed verification is performed by Palomar Registry CI.)
+  \item \textbf{Standalone Python verifiers (outside Lean):} \texttt{python3 -I -B deliverable/\allowbreak verify\_\allowbreak matrix\_\allowbreak cert.py} and \texttt{python3 -I -B deliverable/\allowbreak true\_\allowbreak sinkhorn\_\allowbreak check.py} use only the Python standard library and independently test all rational certificates, 81 quadrature moments, 105 Bernstein coefficients, the balanced-marginal Sinkhorn counterexample ($-28/375$), 256 Gaussian-integer $3\times 3$ adjugate identities, 8,505 metric-filter inequalities, and reject \textbf{82 + 6 adversarial mutations}.
 \end{itemize}
 
 \section*{Use of AI and Responsibility}
