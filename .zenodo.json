@@ -40,13 +40,13 @@
     {
       "scheme": "arxiv",
       "identifier": "arXiv:quant-ph/9605038",
-      "relation": "isSupplementTo",
+      "relation": "cites",
       "resource_type": "publication-preprint"
     },
     {
       "scheme": "arxiv",
       "identifier": "arXiv:quant-ph/9912010",
-      "relation": "isSupplementTo",
+      "relation": "cites",
       "resource_type": "publication-preprint"
     },
     {
@@ -86,6 +86,12 @@
     },
     {
       "scheme": "url",
+      "identifier": "https://hexagonmath.org/2612.02322v1",
+      "relation": "isDocumentedBy",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "scheme": "url",
       "identifier": "https://github.com/RoaminS/oqp15-separability-spectrum-lean4/blob/main/paper/PAPER_NOTE.pdf",
       "relation": "isDocumentedBy",
       "resource_type": "publication-workingpaper"
@@ -109,5 +115,5 @@
       "resource_type": "software"
     }
   ],
-  "notes": "Lean toolchain: leanprover/lean4:v4.36.0. Comparator-verified declarations: 14."
+  "notes": "Lean toolchain: leanprover/lean4:v4.36.0. Comparator-verified declarations: 14. Paper: hexagon:2612.02322v1 (https://hexagonmath.org/2612.02322v1)."
 }
