@@ -62,26 +62,36 @@ sources:
     type: "article"
     relationship: "formalizes"
     identifier: "arXiv:quant-ph/9605038"
-  - title: "Separability of 2 x N composite quantum systems"
-    authors: ["Barbara Kraus", "J. Ignacio Cirac", "Maciej Lewenstein", "Anna Sanpera"]
+  - title: "Separability in 2 x N composite quantum systems"
+    authors: ["B. Kraus", "J. I. Cirac", "S. Karnas", "M. Lewenstein"]
     type: "article"
     relationship: "formalizes"
     identifier: "arXiv:quant-ph/9912010"
-  - title: "Separability from spectrum via spectral ratios"
-    authors: ["Tulja Varun Kondra", "et al."]
+  - title: "Fundamental limitations on entanglement extraction from purity"
+    authors: ["Tulja Varun Kondra", "Pedro Barrios Hita", "Justus Neumann", "Hermann Kampermann", "Dagmar Bruß"]
     type: "article"
     relationship: "background"
     identifier: "arXiv:2605.29197"
-  - title: "Absolute separability and purity bounds for bipartite states"
-    authors: ["Song", "Chen"]
+  - title: "Spectral characterizations of entanglement witnesses"
+    authors: ["Zhiwei Song", "Lin Chen"]
     type: "article"
     relationship: "background"
     identifier: "arXiv:2508.11308"
-  - title: "Absolute separability of qutrit-qudit states and purity maxima"
-    authors: ["Tran"]
+  - title: "Maximum purity of absolutely separable and absolutely PPT states in qutrit-qudit systems"
+    authors: ["Anh T. Tran"]
     type: "article"
     relationship: "background"
     identifier: "arXiv:2611.01306"
+  - title: "Separability from spectrum for qubit-qudit states"
+    authors: ["Nathaniel Johnston"]
+    type: "article"
+    relationship: "background"
+    identifier: "arXiv:1309.2006"
+  - title: "Is absolute separability determined by the partial transpose?"
+    authors: ["Srinivasan Arunachalam", "Nathaniel Johnston", "Vincent Russo"]
+    type: "article"
+    relationship: "background"
+    identifier: "arXiv:1405.5853"
   - title: "Formal Conjectures: OpenQuantumProblems/15.lean"
     authors: ["The Formal Conjectures Authors"]
     type: "software"

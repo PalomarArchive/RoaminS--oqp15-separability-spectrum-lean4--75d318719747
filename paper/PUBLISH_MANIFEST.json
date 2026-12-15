@@ -26,7 +26,7 @@
     "version": "v1.0.0",
     "date": "2026-12-15",
     "repository": "https://github.com/RoaminS/oqp15-separability-spectrum-lean4",
-    "commit": "",
+    "commit": "3293908d35d45a9f4c320fe548e4e04ac0e743df",
     "palomar_id": null,
     "arxiv_categories": [
       "quant-ph",
@@ -75,40 +75,61 @@
         "relationship": "formalizes"
       },
       {
-        "title": "Separability of 2 x N composite quantum systems",
+        "title": "Separability in 2 x N composite quantum systems",
         "authors": [
-          "Barbara Kraus",
-          "J. Ignacio Cirac",
-          "Maciej Lewenstein",
-          "Anna Sanpera"
+          "B. Kraus",
+          "J. I. Cirac",
+          "S. Karnas",
+          "M. Lewenstein"
         ],
         "identifier": "arXiv:quant-ph/9912010",
         "relationship": "formalizes"
       },
       {
-        "title": "Separability from spectrum via spectral ratios",
+        "title": "Fundamental limitations on entanglement extraction from purity",
         "authors": [
           "Tulja Varun Kondra",
-          "et al."
+          "Pedro Barrios Hita",
+          "Justus Neumann",
+          "Hermann Kampermann",
+          "Dagmar Bruß"
         ],
         "identifier": "arXiv:2605.29197",
         "relationship": "background"
       },
       {
-        "title": "Absolute separability and purity bounds for bipartite states",
+        "title": "Spectral characterizations of entanglement witnesses",
         "authors": [
-          "Song",
-          "Chen"
+          "Zhiwei Song",
+          "Lin Chen"
         ],
         "identifier": "arXiv:2508.11308",
         "relationship": "background"
       },
       {
-        "title": "Absolute separability of qutrit-qudit states and purity maxima",
+        "title": "Maximum purity of absolutely separable and absolutely PPT states in qutrit-qudit systems",
         "authors": [
-          "Tran"
+          "Anh T. Tran"
         ],
         "identifier": "arXiv:2611.01306",
+        "relationship": "background"
+      },
+      {
+        "title": "Separability from spectrum for qubit-qudit states",
+        "authors": [
+          "Nathaniel Johnston"
+        ],
+        "identifier": "arXiv:1309.2006",
+        "relationship": "background"
+      },
+      {
+        "title": "Is absolute separability determined by the partial transpose?",
+        "authors": [
+          "Srinivasan Arunachalam",
+          "Nathaniel Johnston",
+          "Vincent Russo"
+        ],
+        "identifier": "arXiv:1405.5853",
         "relationship": "background"
       },
       {
@@ -140,7 +161,7 @@
         "Challenge.lean",
         "Solution.lean"
       ],
-      "commit": ""
+      "commit": "3293908d35d45a9f4c320fe548e4e04ac0e743df"
     },
     "zenodo": {
       "role": "software_doi",

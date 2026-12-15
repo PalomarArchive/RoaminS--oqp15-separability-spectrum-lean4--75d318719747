@@ -15,7 +15,8 @@
     {
       "@type": "Person",
       "givenName": "Romain",
-      "familyName": "Kocupyr"
+      "familyName": "Kocupyr",
+      "@id": "https://orcid.org/0009-0004-3798-8232"
     }
   ],
   "keywords": [
