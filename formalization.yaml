@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Matrix-Level Breakthroughs on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4"
+  name: "Matrix-Level Results on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4"
   description: >-
     Machine-checked Lean 4 (v4.36.0, Mathlib fc4f59e5, 362 module files, 93,993 lines)
     formalization unconditionally certifying 14 flagship matrix-level theorems on Open Quantum
@@ -98,7 +98,7 @@ sources:
     relationship: "background"
     identifier: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OpenQuantumProblems/15.lean"
     license: "Apache-2.0"
-  - title: "Matrix-Level Breakthroughs on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4 (accompanying note paper/PAPER_NOTE.pdf)"
+  - title: "Matrix-Level Results on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4 (accompanying note paper/PAPER_NOTE.pdf)"
     authors: ["Romain Kocupyr"]
     type: "paper"
     relationship: "formalizes"

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: If you use or cite this Lean 4 formalization, please cite it using the metadata
   below.
 type: software
-title: Matrix-Level Breakthroughs on Open Quantum Problem 15 (Separability from Spectrum)
+title: Matrix-Level Results on Open Quantum Problem 15 (Separability from Spectrum)
   in Lean 4
 authors:
 - family-names: Kocupyr

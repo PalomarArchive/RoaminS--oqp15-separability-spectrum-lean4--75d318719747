@@ -5,7 +5,7 @@
       <listBibl>
         <biblFull>
           <titleStmt>
-            <title xml:lang="en">Matrix-Level Breakthroughs on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4</title>
+            <title xml:lang="en">Matrix-Level Results on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4</title>
             <author role="aut">
               <persName>
                 <forename type="first">Romain</forename>
@@ -27,7 +27,7 @@
           <sourceDesc>
             <biblStruct>
               <analytic>
-                <title xml:lang="en">Matrix-Level Breakthroughs on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4</title>
+                <title xml:lang="en">Matrix-Level Results on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4</title>
               </analytic>
               <monogr>
                 <imprint>

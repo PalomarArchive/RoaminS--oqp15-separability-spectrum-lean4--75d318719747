@@ -17,7 +17,7 @@
     ]
   },
   "canonical_metadata": {
-    "title": "Matrix-Level Breakthroughs on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4",
+    "title": "Matrix-Level Results on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4",
     "authors": [
       "Romain Kocupyr"
     ],
@@ -26,7 +26,7 @@
     "version": "v1.0.0",
     "date": "2026-12-15",
     "repository": "https://github.com/RoaminS/oqp15-separability-spectrum-lean4",
-    "commit": "3293908d35d45a9f4c320fe548e4e04ac0e743df",
+    "commit": "90810592744f9e8e3cc21b55d6bb76f3f8b4657f",
     "palomar_id": null,
     "arxiv_categories": [
       "quant-ph",
@@ -141,7 +141,7 @@
         "relationship": "background"
       },
       {
-        "title": "Matrix-Level Breakthroughs on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4 (accompanying note paper/PAPER_NOTE.pdf)",
+        "title": "Matrix-Level Results on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4 (accompanying note paper/PAPER_NOTE.pdf)",
         "authors": [
           "Romain Kocupyr"
         ],
@@ -161,7 +161,7 @@
         "Challenge.lean",
         "Solution.lean"
       ],
-      "commit": "3293908d35d45a9f4c320fe548e4e04ac0e743df"
+      "commit": "90810592744f9e8e3cc21b55d6bb76f3f8b4657f"
     },
     "zenodo": {
       "role": "software_doi",

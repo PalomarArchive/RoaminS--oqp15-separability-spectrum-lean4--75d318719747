@@ -1,4 +1,4 @@
-# Matrix-Level Breakthroughs on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4
+# Matrix-Level Results on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4
 
 Machine-checked Lean 4 (`v4.36.0`, Mathlib `fc4f59e5`, **362 `module` files · 93,993 lines**) formalization certifying **14 flagship matrix-level theorems** on **Open Quantum Problem 15** (*separability from spectrum* / absolute separability vs. absolute PPT), built directly on the six verbatim definitions `IsDensityMatrix`, `partialTranspose`, `IsPPT`, `IsSeparable`, `IsAbsolutelySeparable`, and `IsAbsolutelyPPT` from `google-deepmind/formal-conjectures` (`FormalConjectures/OpenQuantumProblems/15.lean`).
 
