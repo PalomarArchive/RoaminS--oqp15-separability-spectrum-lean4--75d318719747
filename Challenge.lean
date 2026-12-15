@@ -234,14 +234,4 @@ theorem appt_witness_nonneg_superlinear {N M p r : ℕ}
     (hrank : Module.finrank ℂ (LinearMap.range K.mulVecLin) ≤ r) :
     0 ≤ (W * ρ).trace.re := by sorry
 
-/-- 14. Explicit rational counterexample proving invertible local Sinkhorn balancing can destroy
-`IsAbsolutelyPPT` while preserving `IsPPT` and `IsSeparable` (ASTRA_REPORT_v4). -/
-theorem sinkhorn_breaks_appt_3x3 :
-    ∃ (ρ : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℂ)
-      (A B : Matrix (Fin 3) (Fin 3) ℂ),
-      IsDensityMatrix ρ ∧ IsAbsolutelyPPT ρ ∧
-      A.det ≠ 0 ∧ B.det ≠ 0 ∧
-      let σ := (((A ⊗ₖ B) * ρ * star (A ⊗ₖ B)).trace)⁻¹ • ((A ⊗ₖ B) * ρ * star (A ⊗ₖ B))
-      IsDensityMatrix σ ∧ IsSeparable σ ∧ ¬ IsAbsolutelyPPT σ := by sorry
-
 end OpenQuantumProblem15
