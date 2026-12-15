@@ -1,0 +1,223 @@
+{
+  "schema": "antigravity-oneshot-publish/v1",
+  "generated_date": "2026-12-15",
+  "anti_duplicate_doi_policy": {
+    "rule": "Mint at most ONE software DOI (Zenodo) and ONE canonical preprint/paper DOI (choose arXiv OR Valency OR HAL-DOI). Cross-link all other platforms via URL/SWHID without minting competing DOIs for the same manuscript.",
+    "recommended_stack": [
+      "1. GitHub (public repo + CITATION.cff) [Code/Source]",
+      "2. Palomar Registry (Lean 4 kernel verification + immutable proof record) [Formal Verification]",
+      "3. Zenodo (GitHub Release -> permanent Software DOI via .zenodo.json) [Software Archive]",
+      "4. Software Heritage (codemeta.json -> intrinsic SWHID via GitHub/HAL) [Code Preservation]",
+      "5. Primary Preprint (PICK ONE canonical Paper DOI): arXiv (+ HAL mirror/cross-link) OR HAL/Valency if arXiv endorsement is pending"
+    ],
+    "avoid_redundant_multi_spam": [
+      "Do not submit identical drafts simultaneously to arXiv + Preprints.org + Qeios + Research Square + Valency.",
+      "Use Research Square primarily when tied to a Springer Nature journal In Review submission.",
+      "Use Figshare only as an alternative to Zenodo (not both for the same software release)."
+    ]
+  },
+  "canonical_metadata": {
+    "title": "Matrix-Level Breakthroughs on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4",
+    "authors": [
+      "Romain Kocupyr"
+    ],
+    "contact_email": "rkocupyr@gmail.com",
+    "license": "Apache-2.0",
+    "version": "v1.0.0",
+    "date": "2026-12-15",
+    "repository": "https://github.com/RoaminS/oqp15-separability-spectrum-lean4",
+    "commit": "",
+    "palomar_id": null,
+    "arxiv_categories": [
+      "quant-ph",
+      "math.FA",
+      "math.OC"
+    ],
+    "msc2020": [
+      "81P40",
+      "81P45",
+      "15B57",
+      "52A20"
+    ],
+    "hal_domains": [
+      "phys.qphy",
+      "math.math-fa",
+      "math.math-oc"
+    ],
+    "abstract": "We present a machine-checked Lean 4 (v4.36.0, Mathlib fc4f59e5, 362 module files, 93,993 lines) formalization unconditionally certifying 14 flagship matrix-level theorems on Open Quantum Problem 15 (the equivalence between absolute positivity under partial transposition, $\\APPT$, and absolute separability, $\\AS$, for bipartite quantum states), built directly on the six verbatim definitions from google-deepmind/formal-conjectures (OpenQuantumProblems/15.lean). Our kernel-verified results include: (i) a strict strengthening of the Gurvits--Barnum (2002) purity threshold $1/(NM-1)$ by an existential margin $\\eta_{N,M}>0$ under $\\APPT$ for all fixed $N,M\\ge 2$; (ii) separability of every $\\APPT$ state with singular partial transpose and a uniform interior gap $\\lambda_{\\min}(\\rho),\\lambda_{\\min}(\\rho^\\Gamma)\\ge \\varepsilon_{N,M}>0$ for all entangled $\\APPT$ states; (iii) a strict strengthening of the Kondra et al.\\ (2026) spectral-ratio criterion $(N+1)/(N-1)$ under ordinary $\\PPT$ for all $2\\le N\\le M$, including multi-dimensional kernels; (iv) complete closure of the exact sharp rank-2 two-qutrit threshold $x=\\sqrt{2}$ for $(I+xP)/(9+2x)$ across every rank-2 orthogonal projector $P$ on $\\C^3\\otimes\\C^3$, equivalently $\\langle v_1|W|v_1\\rangle+\\langle v_2|W|v_2\\rangle\\ge -1/\\sqrt{2}$ for all unit-trace product-positive witnesses $W$, together with sharpness for every $x>\\sqrt{2}$, uniqueness of the tangent witness $(P_\\psi)^\\Gamma$ on the canonical plane, and an open spectral neighborhood around $(I+\\sqrt{2}P_{\\mathrm{can}})/(9+2\\sqrt{2})$ where $\\APPT\\Rightarrow\\AS$---certified inside the pure Lean kernel without native_decide via self-contained Horodecki $2\\times 3$ $\\PPT$ sufficiency, an $S^2\\to\\C$ odd-map zero theorem, and a 48-sector parallel exact integer certificate (19,455 leaves, 149,633 quadratic tests); (v) uniform eigenbasis-independent exclusion of a $10^{-5}$-thickened triangle of contact witness spectra on $\\C^3\\otimes\\C^3$ via an exact 12-point Gaussian quadrature and 105 positive degree-5 Bernstein coefficients; (vi) universal linear ($\\rank K\\le M$) and superlinear ($rB_p(r)\\le M^2$, scaling $\\Omega(M^2/\\log N)$, excluding up to $r=787$ in $100\\times 100$) witness defect-rank exclusions for all $3\\le N\\le M$; and (vii) an explicit invertible local filter counterexample breaking $\\APPT$ while preserving separability. All 361 proof modules compile with zero warnings, zero sorry, zero native_decide, and exclusively the standard axioms [propext, Classical.choice, Quot.sound]. The general Open Quantum Problem 15 conjecture for arbitrary ranks and dimensions remains open.",
+    "ai_assistance_disclosure": "Formulated, proved, and audited with AI assistance (Codex/Gemini) directed by Romain Kocupyr; every formal theorem is deterministically kernel-checked in Lean 4.36.0.",
+    "references": [
+      {
+        "title": "Largest separable balls around the maximally mixed bipartite quantum state",
+        "authors": [
+          "Leonid Gurvits",
+          "Howard Barnum"
+        ],
+        "identifier": "https://doi.org/10.1103/PhysRevA.66.062311",
+        "relationship": "background"
+      },
+      {
+        "title": "Positive partial transpose from spectra",
+        "authors": [
+          "Roland Hildebrand"
+        ],
+        "identifier": "https://doi.org/10.1103/PhysRevA.76.052325",
+        "relationship": "background"
+      },
+      {
+        "title": "Separability of mixed states: necessary and sufficient conditions",
+        "authors": [
+          "Michal Horodecki",
+          "Pawel Horodecki",
+          "Ryszard Horodecki"
+        ],
+        "identifier": "arXiv:quant-ph/9605038",
+        "relationship": "formalizes"
+      },
+      {
+        "title": "Separability of 2 x N composite quantum systems",
+        "authors": [
+          "Barbara Kraus",
+          "J. Ignacio Cirac",
+          "Maciej Lewenstein",
+          "Anna Sanpera"
+        ],
+        "identifier": "arXiv:quant-ph/9912010",
+        "relationship": "formalizes"
+      },
+      {
+        "title": "Separability from spectrum via spectral ratios",
+        "authors": [
+          "Tulja Varun Kondra",
+          "et al."
+        ],
+        "identifier": "arXiv:2605.29197",
+        "relationship": "background"
+      },
+      {
+        "title": "Absolute separability and purity bounds for bipartite states",
+        "authors": [
+          "Song",
+          "Chen"
+        ],
+        "identifier": "arXiv:2508.11308",
+        "relationship": "background"
+      },
+      {
+        "title": "Absolute separability of qutrit-qudit states and purity maxima",
+        "authors": [
+          "Tran"
+        ],
+        "identifier": "arXiv:2611.01306",
+        "relationship": "background"
+      },
+      {
+        "title": "Formal Conjectures: OpenQuantumProblems/15.lean",
+        "authors": [
+          "The Formal Conjectures Authors"
+        ],
+        "identifier": "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/OpenQuantumProblems/15.lean",
+        "relationship": "background"
+      },
+      {
+        "title": "Matrix-Level Breakthroughs on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4 (accompanying note paper/PAPER_NOTE.pdf)",
+        "authors": [
+          "Romain Kocupyr"
+        ],
+        "identifier": "https://github.com/RoaminS/oqp15-separability-spectrum-lean4/blob/main/paper/PAPER_NOTE.pdf",
+        "relationship": "formalizes"
+      }
+    ]
+  },
+  "platforms": {
+    "palomar_registry": {
+      "role": "formal_verification",
+      "mints_conflicting_doi": false,
+      "url": "https://submit.palomar-registry.org/",
+      "files": [
+        "formalization.yaml",
+        "comparator.json",
+        "Challenge.lean",
+        "Solution.lean"
+      ],
+      "commit": ""
+    },
+    "zenodo": {
+      "role": "software_doi",
+      "mints_conflicting_doi": false,
+      "url": "https://zenodo.org/account/settings/github/",
+      "files": [
+        ".zenodo.json",
+        "CITATION.cff"
+      ],
+      "trigger": "gh release create v1.0.0 --repo RoaminS/oqp15-separability-spectrum-lean4"
+    },
+    "software_heritage": {
+      "role": "intrinsic_swhid",
+      "mints_conflicting_doi": false,
+      "url": "https://archive.softwareheritage.org/save/",
+      "files": [
+        "codemeta.json"
+      ],
+      "save_code_now_url": "https://archive.softwareheritage.org/save/origin/https://github.com/RoaminS/oqp15-separability-spectrum-lean4/visit/type/git/"
+    },
+    "hal": {
+      "role": "preprint_or_arxiv_mirror_cnrs_inria",
+      "mints_conflicting_doi": false,
+      "url": "https://hal.science/submit/index",
+      "sword_endpoint": "https://api.archives-ouvertes.fr/sword/hal/",
+      "files": [
+        "paper/PAPER_NOTE.pdf",
+        "paper/HAL_TEI.xml",
+        "codemeta.json"
+      ],
+      "domains": [
+        "phys.qphy",
+        "math.math-fa",
+        "math.math-oc"
+      ],
+      "note": "No arXiv endorsement barrier; supports both preprint PDF and software deposit linked to Software Heritage."
+    },
+    "arxiv": {
+      "role": "canonical_preprint_gold_standard",
+      "mints_conflicting_doi": true,
+      "url": "https://arxiv.org/submit",
+      "files": [
+        "paper/arxiv_v1.tar.gz"
+      ],
+      "primary_category": "quant-ph",
+      "cross_lists": [
+        "math.FA",
+        "math.OC"
+      ]
+    },
+    "valency": {
+      "role": "instant_doi_ai_review_alternative",
+      "mints_conflicting_doi": true,
+      "url": "https://www.valency.io/publishing/",
+      "files": [
+        "paper/PAPER_NOTE.pdf",
+        "paper/PUBLISH_MANIFEST.json"
+      ],
+      "note": "Instant DOI + automated AI review (OCRS) + live DOI/arXiv citation check; use as primary preprint DOI if not submitting to arXiv, or link existing arXiv/Zenodo DOI to avoid duplicate DOIs."
+    },
+    "optional_backups_use_only_if_needed": {
+      "figshare": {
+        "url": "https://figshare.com/",
+        "note": "Backup software/data DOI only if not using Zenodo."
+      },
+      "preprints_org": {
+        "url": "https://www.preprints.org/",
+        "note": "MDPI-backed 24h preprint DOI; avoid duplicating if already posting to arXiv or Valency."
+      },
+      "research_square": {
+        "url": "https://www.researchsquare.com/",
+        "note": "Best used via Springer Nature In Review journal integration."
+      },
+      "qeios": {
+        "url": "https://www.qeios.com/",
+        "note": "Open post-publication review platform; avoid duplicating canonical arXiv/HAL preprints."
+      }
+    }
+  }
+}

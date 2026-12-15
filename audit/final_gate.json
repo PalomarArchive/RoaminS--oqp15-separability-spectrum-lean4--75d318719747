@@ -1,0 +1,789 @@
+{
+  "status": "ACCEPTÉ",
+  "accepted": true,
+  "go": false,
+  "submitted": false,
+  "preflight": "P1/P2/P3 static 362 O9 15 upstream 6. Seals OK",
+  "contract_sha256": "d0d573dcf0ea2b1f337652ec4209719a71a2fae18b5a04d1a09b9d1d90ee5f36",
+  "audited_bundle": "colab_logs/20261215-010003_lean_build/workspace_bundle.tar.gz",
+  "bundle_sha256": "b79dc386696d232d0f9b70dce1a329a81d2a461dbddeb723278020f107353d79",
+  "exact_lean_project_file_matches": 367,
+  "local_lean_project_files": 367,
+  "job_audit_sha256": "ebae72813bc5a89b122b7d39c63ea8662d6c657c5ce36835a1e1abf8143526c2",
+  "audit_codes": [
+    0,
+    0,
+    0
+  ],
+  "full_audit_ok": true,
+  "comparator_sandbox_disabled": true,
+  "proof_warnings": [],
+  "forbidden_hits": [],
+  "bad_axioms": {},
+  "checked_by_lean": [
+    "OpenQuantumProblem15.purity_beyond_gurvits_barnum",
+    "OpenQuantumProblem15.singular_pt_separable",
+    "OpenQuantumProblem15.appt_entangled_interior_gap",
+    "OpenQuantumProblem15.spectral_ratio_beyond_kondra",
+    "OpenQuantumProblem15.bp_frobenius_sq_le_trace_sq",
+    "OpenQuantumProblem15.bp_two_smallest_eig_sum_3x3",
+    "OpenQuantumProblem15.rank_two_two_level_as_3x3",
+    "OpenQuantumProblem15.rank_two_two_level_not_appt_gt_sqrt2",
+    "OpenQuantumProblem15.canonical_plane_unique_supporting_witness",
+    "OpenQuantumProblem15.rank_two_critical_spectral_nbhd_as",
+    "OpenQuantumProblem15.contact_triangle_no_bp_witness_3x3",
+    "OpenQuantumProblem15.appt_witness_nonneg_of_defect_rank_le_max",
+    "OpenQuantumProblem15.appt_witness_nonneg_superlinear",
+    "OpenQuantumProblem15.sinkhorn_breaks_appt_3x3"
+  ],
+  "count_checked": 14,
+  "requested": 14,
+  "open": [],
+  "canonical_modules": 362,
+  "auxiliary_module_headers": 278,
+  "phase_3_started": true,
+  "checked_auxiliary_axioms": {
+    "OpenQuantumProblem15.OrbitWeight.nonzero_mass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.rotate_success": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.endpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.dual_row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.mix_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.twin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.gram_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.projection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.paid_metric": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.metric_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.blocked": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.RankTwo.phase_proof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OddSphere.odd_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OddSphere.simultaneous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.RankTwo.duality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.RankTwo.classified": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.RankTwo.bound_of_classification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.RankTwo.equal_of_drop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.RankTwo.reduce_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.RankTwo.realization_of_side": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.continuous_θ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.Inputs.rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.Inputs.weaker": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.minor_cap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.corr_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.adj_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.RankTwo.miss_of_gram": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.value_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.RankTwo.sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.pay_cts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.matched": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.bottom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.group_pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.upper_ppt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.chosen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitWeight.failed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.RankTwo.critical_of_classification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.PPTStep.ppt_two_three_of_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.ppt_two_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.Fan.actual_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.Fan.core_check": [],
+    "OpenQuantumProblem15.Fan.exhaust": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.Fan.decide_real": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.Fan.terminal_contact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.Fan.scalar_contact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.Fan.covered": [],
+    "OpenQuantumProblem15.Fan.real_cover": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.Fan.slice_active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.Fan.real_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.Fan.weighted_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitSOS.local_gram": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitSOS.secant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitSOS.physical_column": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitSOS.physical_deficit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitSOS.touching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.OrbitSOS.exchange": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "solution_modules": 361,
+  "previous_files_preserved_premerge": 306,
+  "previous_files_already_identical": 163,
+  "linear": {
+    "archived_files": 177,
+    "groups": 40,
+    "reduction": 130,
+    "before": 492,
+    "after": 362,
+    "unchanged": 320,
+    "redirect": 130
+  },
+  "orbit25_profile": {
+    "profile_job": "colab_logs/20261214-211225_lean_build",
+    "profile_job_rc": 0,
+    "profile_job_other_errors": [],
+    "profile_job_seconds": 284.41,
+    "fan_modules_built": 50,
+    "sectors": 48,
+    "leaves": 19455,
+    "joins": 518,
+    "cuts": 19454,
+    "sha256": "4eeae38c3c7c3bbd39b9a2da955a400cb23652e802b981544a88ffebc8ff484a",
+    "imports": "Common only for each sector",
+    "real_soundness_complete": false,
+    "matrix_proof": false
+  },
+  "canonical_wall_seconds": 703.42,
+  "center26": {
+    "B": 1,
+    "loss": 2,
+    "C": 1,
+    "T": 1,
+    "Q": 2,
+    "weak": 1
+  },
+  "combined_quadratics": 149633,
+  "combined_contact_branches": 14,
+  "scalar_contact": "realized",
+  "phase_reduction": "proved",
+  "proof_rebuild": {
+    "job": "20261215-004818_lean_build",
+    "wall_seconds": 695.59,
+    "session": "math-warm-20261215-004628",
+    "job_id": "build-fc_oqp15_matrix_cert_v1_work-20261215-004818-029dcb",
+    "prep_job": "20261215-004632_lean_build",
+    "prep_wall_seconds": 106.19,
+    "rebuilt_proof_modules": 361,
+    "remote_seconds": 678.9
+  },
+  "guard_exceptions": [
+    {
+      "session": 2,
+      "when": "after",
+      "free_gb": 4.79
+    },
+    {
+      "session": 14,
+      "when": "after",
+      "free_gb": 4.05
+    }
+  ],
+  "ppt_two_three": true,
+  "orbit18": {
+    "spatial_leaves": 27699,
+    "metric": 4339,
+    "void": 23,
+    "schur": 23337,
+    "local_sos": 1,
+    "max_depth_from_subcube": 23,
+    "unresolved_cpp": 0,
+    "slice_attempts": 1031728,
+    "slice_tags": 250306,
+    "packed_blocks": 1956,
+    "full_kernel_certificate": false,
+    "matrix_proof": false,
+    "target": "Run30",
+    "bundle_sha256": "3106ab7f5f1394dfb6f3f78ab469e4f731dfd6029109a7315f068c4b856b97db",
+    "bundle_matches": 341,
+    "job": "colab_logs/20261214-201528_lean_build",
+    "modules": 32,
+    "lake_build_rc": 0,
+    "warnings": [],
+    "reported_lake_seconds": [
+      13.0,
+      13.0,
+      13.0,
+      13.0,
+      13.0,
+      14.0,
+      13.0,
+      13.0,
+      13.0,
+      13.0,
+      13.0,
+      13.0,
+      13.0,
+      14.0,
+      14.0,
+      14.0,
+      14.0,
+      13.0,
+      13.0,
+      12.0,
+      13.0,
+      14.0,
+      13.0,
+      13.0,
+      14.0,
+      14.0,
+      14.0,
+      13.0,
+      13.0,
+      14.0,
+      7.6
+    ],
+    "summed_run_seconds": 406.6,
+    "run_seconds_limit": 300,
+    "exceeds_target": true,
+    "job_elapsed": 424.76
+  },
+  "external_checks": {
+    "blocks9": 24,
+    "schur": [
+      "72277/6250000",
+      "20271/3125000",
+      "17867/6250000",
+      "5317/6250000"
+    ],
+    "quadrature12": {
+      "points": 12,
+      "identities": 81,
+      "discriminant": 177
+    },
+    "kondra": [
+      [
+        2,
+        5,
+        16,
+        2
+      ],
+      [
+        3,
+        7,
+        57,
+        2
+      ]
+    ],
+    "simultaneous_rotation": 12,
+    "phase_polynomials": {
+      "grid": 27,
+      "branches": [
+        "111/211",
+        "111/221",
+        "210/211",
+        "110/221"
+      ]
+    },
+    "contact_identity": true,
+    "tangent": [
+      152,
+      160
+    ],
+    "projector": true,
+    "bernstein": 105,
+    "radius": "1/100000",
+    "minimum": [
+      "3384601102354921483658437/14465700369433600000000000000",
+      "621132487522447408810143024451/4698459479992033280000000000000000000",
+      "35869870169496706787799913111/167802124285429760000000000000000000",
+      "352043755859702713710568721092647/9396918959984066560000000000000000000",
+      "1632964461/113680000000000"
+    ],
+    "moments": [
+      "1",
+      "2",
+      "1/2",
+      "1/2",
+      "0",
+      "0",
+      "0",
+      "1",
+      "1/2",
+      "1"
+    ],
+    "canonical": [
+      [
+        0,
+        "1/2"
+      ],
+      [
+        "-1/2",
+        0
+      ],
+      [
+        "-1/2",
+        0
+      ]
+    ],
+    "ranks": [
+      13,
+      18,
+      53,
+      787
+    ],
+    "sinkhorn": [
+      [
+        9614864559687207199851739113954011223171072,
+        9613875531071482899067956311420792143159296
+      ],
+      [
+        -12717323872712,
+        -12717323872712
+      ]
+    ],
+    "filtered_pt": "-294/605",
+    "rejected": {
+      "missing PT": "link conjugation and transpose",
+      "wrong conjugation": "link conjugation and transpose",
+      "positive Bell": "negative Bell vector",
+      "positive plane": "negative plane",
+      "Schur extension": "slice endpoints",
+      "Schur coupling": "slice H",
+      "Schur deficit": "slice operator",
+      "node weight": "quartic node 0011",
+      "node mass": "quartic node 0001",
+      "node phase": "quartic node 0202",
+      "node tilt": "quartic node 0001",
+      "exchange sign": "normalization",
+      "dual mass": "dual equality",
+      "constraint sign": "moving constraints",
+      "constraint scale": "moving constraints",
+      "wrong crossing": "APPT coefficient",
+      "wrong axis scale": "APPT coefficient",
+      "fractional rank below": "rank-domain",
+      "fractional rank above": "rank-domain",
+      "fractional dimension": "rank-domain",
+      "negative rank": "rank-domain",
+      "phase weights": "phase 110",
+      "phase branch": "phase 110",
+      "contact weight": "contact identity",
+      "negative radius": "radius",
+      "negative root": "orientation",
+      "zero dimension": "phase-domain",
+      "fractional phases": "phase-domain",
+      "reduced radius": "radius",
+      "too many contacts": "contact count",
+      "negative contacts": "contact count",
+      "fractional contacts": "contact count",
+      "rank drop": "tangent rank",
+      "wrong projector": "projector trace",
+      "radius": "radius",
+      "cut": "cut",
+      "corner": "sealed corners",
+      "moments": "moments",
+      "phase": "orientation",
+      "mass": "normalization",
+      "rank": "rank",
+      "balance": "marginals",
+      "rotation": "unitary",
+      "filter": "PT",
+      "flip": "flip",
+      "larger contact": "affine",
+      "larger r": "affine",
+      "t cutoff": "metric cutoff",
+      "overcharge": "SOS margin",
+      "old intercept": "secant intercept",
+      "orbit root": "square root",
+      "orbit determinant": "determinant",
+      "orbit factor": "factor",
+      "orbit minor": "minor",
+      "core 0": "joint radical",
+      "core 1": "metric cap",
+      "core 2": "t split",
+      "core 3": "weights",
+      "core 4": "weights",
+      "core 5": "cover",
+      "fan split": "cover",
+      "fan box": "cover",
+      "fan alpha": "alpha upper",
+      "fan radical": "joint radical",
+      "fan metric": "metric cap",
+      "fan axis": "metric denominator",
+      "fan weight": "weights",
+      "fan weight Y": "Young loss",
+      "fan t": "t split",
+      "fan n": "n split",
+      "fan empty": "empty",
+      "fan local box": "affine",
+      "fan local charge": "SOS margin",
+      "fan local r": "affine",
+      "fan local cap": "metric cutoff",
+      "Gram wedge": "Gram contraction",
+      "Gram drift": "Gram contraction",
+      "Gram tail": "Gram contraction",
+      "Gram phase": "Gram contraction",
+      "Gram loss": "Schur determinant",
+      "metric corner": "metric boundary",
+      "metric cost": "metric boundary"
+    },
+    "gram_adjugate": 256,
+    "metric_extremes": 8505,
+    "orbit_local": {
+      "radius": "1/50",
+      "rmax": "1/100",
+      "split": "1/10",
+      "tmax": "7/25",
+      "gap": [
+        "51/1000",
+        "87582959/400000000"
+      ],
+      "margin": "1/25"
+    },
+    "orbit_guard": true,
+    "secant": true,
+    "local25": {
+      "radius": "3/100",
+      "rmax": "1/100",
+      "split": "1/10",
+      "tmax": "7/25",
+      "gap": [
+        "1053/12500",
+        "595335631/10000000000"
+      ],
+      "margin": "1/25"
+    },
+    "compressed_orbit": {
+      "split": 19449,
+      "B": 19431,
+      "loss": 38862,
+      "C": 119904,
+      "E": 77423,
+      "V": 23,
+      "N": 134041,
+      "T": 73582,
+      "Q": 149631,
+      "weak": 13,
+      "L": 1
+    },
+    "center26": {
+      "B": 1,
+      "loss": 2,
+      "C": 1,
+      "T": 1,
+      "Q": 2,
+      "weak": 1
+    }
+  },
+  "cu_reported": 2.47,
+  "balance_delta": 2.53,
+  "sessions": [
+    {
+      "name": "math-warm-20261214-133112",
+      "cu": 0.02,
+      "stop_reported": true,
+      "active_after": 0
+    },
+    {
+      "name": "math-warm-20261214-134241",
+      "cu": 0.02,
+      "stop_reported": true,
+      "active_after": 0
+    },
+    {
+      "name": "math-warm-20261214-140355",
+      "cu": 0.17,
+      "stop_reported": true,
+      "active_after": 0
+    },
+    {
+      "name": "math-warm-20261214-144928",
+      "cu": 0.23,
+      "stop_reported": true,
+      "active_after": 0
+    },
+    {
+      "name": "math-warm-20261214-154646",
+      "cu": 0.24,
+      "stop_reported": true,
+      "active_after": 0
+    },
+    {
+      "name": "math-warm-20261214-164928",
+      "cu": 0.19,
+      "stop_reported": true,
+      "active_after": 0
+    },
+    {
+      "name": "math-warm-20261214-173729",
+      "cu": 0.13,
+      "stop_reported": true,
+      "active_after": 0
+    },
+    {
+      "name": "math-warm-20261214-181704",
+      "cu": 0.17,
+      "stop_reported": true,
+      "active_after": 0
+    },
+    {
+      "name": "math-warm-20261214-191200",
+      "cu": 0.14,
+      "stop_reported": true,
+      "active_after": 0
+    },
+    {
+      "name": "math-warm-20261214-200042",
+      "cu": 0.01,
+      "stop_reported": true,
+      "active_after": 0
+    },
+    {
+      "name": "math-warm-20261214-200941",
+      "cu": 0.04,
+      "stop_reported": true,
+      "active_after": 0
+    },
+    {
+      "name": "math-warm-20261214-203100",
+      "cu": 0.23,
+      "stop_reported": true,
+      "active_after": 0
+    },
+    {
+      "name": "math-warm-20261214-212525",
+      "cu": 0.21,
+      "stop_reported": true,
+      "active_after": 0
+    },
+    {
+      "name": "math-warm-20261214-221816",
+      "cu": 0.17,
+      "stop_reported": true,
+      "active_after": 0
+    },
+    {
+      "name": "math-warm-20261214-230821",
+      "cu": 0.11,
+      "stop_reported": false,
+      "active_after": 0
+    },
+    {
+      "name": "math-warm-20261214-233531",
+      "cu": 0.21,
+      "stop_reported": true,
+      "active_after": 0
+    },
+    {
+      "name": "math-warm-20261215-002426",
+      "cu": 0.08,
+      "stop_reported": true,
+      "active_after": 0
+    },
+    {
+      "name": "math-warm-20261215-004628",
+      "cu": 0.1,
+      "stop_reported": true,
+      "active_after": 0
+    }
+  ]
+}

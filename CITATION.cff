@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: If you use or cite this Lean 4 formalization, please cite it using the metadata
+  below.
+type: software
+title: Matrix-Level Breakthroughs on Open Quantum Problem 15 (Separability from Spectrum)
+  in Lean 4
+authors:
+- family-names: Kocupyr
+  given-names: Romain
+license: Apache-2.0
+date-released: '2026-12-15'
+keywords:
+- Lean 4
+- formal verification
+- Mathlib
+- Palomar Registry
+- quant-ph
+- math.FA
+- math.OC
+- 81P40
+- 81P45
+- 15B57
+- 52A20
+version: v1.0.0
+repository-code: https://github.com/RoaminS/oqp15-separability-spectrum-lean4
+url: https://github.com/RoaminS/oqp15-separability-spectrum-lean4

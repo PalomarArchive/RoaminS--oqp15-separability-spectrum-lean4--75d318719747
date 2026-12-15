@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{microtype}
+\emergencystretch=2em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\BP}{\mathrm{BP}}
+\newcommand{\PPT}{\mathrm{PPT}}
+\newcommand{\APPT}{\mathrm{APPT}}
+\newcommand{\AS}{\mathrm{AS}}
+\newcommand{\id}[1]{\texttt{#1}}
+
+\title{\textbf{Matrix-Level Breakthroughs on Open Quantum Problem 15\\(Separability from Spectrum) Certified in Lean 4}}
+\author{Romain Kocupyr\\
+\small Independent Researcher (\texttt{rkocupyr@gmail.com})\\
+\small Repository: \url{https://github.com/RoaminS/oqp15-separability-spectrum-lean4}}
+\date{December 15, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a machine-checked Lean 4 (\texttt{v4.36.0}, Mathlib \texttt{fc4f59e5}, 362 \texttt{module} files, 93,993 lines) formalization unconditionally certifying 14 flagship matrix-level theorems on \emph{Open Quantum Problem 15} (the equivalence between absolute positivity under partial transposition, $\APPT$, and absolute separability, $\AS$, for bipartite quantum states), built directly on the six verbatim definitions from \texttt{google-deepmind/formal-conjectures} (\texttt{OpenQuantumProblems/15.lean}). Our kernel-verified results include:
+(i)~a strict strengthening of the Gurvits--Barnum (2002) purity threshold $1/(NM-1)$ by an existential margin $\eta_{N,M}>0$ under $\APPT$ for all fixed $N,M\ge 2$;
+(ii)~separability of every $\APPT$ state with singular partial transpose and a uniform interior gap $\lambda_{\min}(\rho),\lambda_{\min}(\rho^\Gamma)\ge \varepsilon_{N,M}>0$ for all entangled $\APPT$ states;
+(iii)~a strict strengthening of the Kondra et al.\ (2026) spectral-ratio criterion $(N+1)/(N-1)$ under ordinary $\PPT$ for all $2\le N\le M$, including multi-dimensional kernels;
+(iv)~complete closure of the exact sharp rank-2 two-qutrit threshold $x=\sqrt{2}$ for $(I+xP)/(9+2x)$ across every rank-2 orthogonal projector $P$ on $\C^3\otimes\C^3$, equivalently $\langle v_1|W|v_1\rangle+\langle v_2|W|v_2\rangle\ge -1/\sqrt{2}$ for all unit-trace product-positive witnesses $W$, together with sharpness for every $x>\sqrt{2}$, uniqueness of the tangent witness $(P_\psi)^\Gamma$ on the canonical plane, and an open spectral neighborhood around $(I+\sqrt{2}P_{\mathrm{can}})/(9+2\sqrt{2})$ where $\APPT\Rightarrow\AS$---certified inside the pure Lean kernel without \texttt{native\_decide} via self-contained Horodecki $2\times 3$ $\PPT$ sufficiency, an $S^2\to\C$ odd-map zero theorem, and a 48-sector parallel exact integer certificate (19,455 leaves, 149,633 quadratic tests);
+(v)~uniform eigenbasis-independent exclusion of a $10^{-5}$-thickened triangle of contact witness spectra on $\C^3\otimes\C^3$ via an exact 12-point Gaussian quadrature and 105 positive degree-5 Bernstein coefficients;
+(vi)~universal linear ($\rank K\le M$) and superlinear ($rB_p(r)\le M^2$, scaling $\Omega(M^2/\log N)$, excluding up to $r=787$ in $100\times 100$) witness defect-rank exclusions for all $3\le N\le M$; and
+(vii)~an explicit invertible local filter counterexample breaking $\APPT$ while preserving separability.
+All 361 proof modules compile with zero warnings, zero \texttt{sorry}, zero \texttt{native\_decide}, and exclusively the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}. The general Open Quantum Problem 15 conjecture for arbitrary ranks and dimensions remains open.
+\end{abstract}
+
+\section{Introduction and Honest Scope}
+A bipartite quantum state $\rho$ on $\C^N\otimes\C^M$ ($\rho\succeq 0$, $\Tr\rho=1$) is \emph{absolutely separable} ($\AS$) if $U\rho U^*$ is separable for every global unitary $U\in U(NM)$, and \emph{absolutely $\PPT$} ($\APPT$) if $(U\rho U^*)^\Gamma\succeq 0$ for every $U\in U(NM)$, where $\Gamma$ denotes partial transposition on the second factor. While $\APPT\iff\AS$ is known whenever $\min(N,M)=2$ (Hildebrand~\cite{hildebrand2007}), \emph{Open Quantum Problem 15} asks whether $\APPT\iff\AS$ holds for all $N,M\ge 3$~\cite{fc15}.
+
+This companion note documents a comprehensive, formally verified Lean 4.36.0 development certifying 14 matrix-level theorems directly over the six verbatim definitions \id{IsDensityMatrix}, \id{partialTranspose}, \id{IsPPT}, \id{IsSeparable}, \id{IsAbsolutelySeparable}, and \id{IsAbsolutelyPPT} of \texttt{FormalConjectures/OpenQuantumProblems/15.lean}.
+
+\begin{remark}[Honest Scope and Provenance]
+\begin{enumerate}
+  \item The general conjecture $\APPT(\rho)\iff\AS(\rho)$ for arbitrary spectra and dimensions $N,M\ge 3$ remains \textbf{open}; this work does not claim a general solution or informal mathematical priority.
+  \item Theorem~\ref{thm:frob} (\id{bp\_frobenius\_sq\_le\_trace\_sq}) and the closed Gurvits--Barnum purity ball infrastructure in \texttt{OQP15/GB/} are ported to Lean 4.36.0 \texttt{module} format from Wentao Li's Palomar entry \texttt{PALOMAR-2026-12-08-000017}~\cite{li2026palomar} (Apache-2.0) and Antony Lewis's upstream MIT library \texttt{cmbant/ppt-gme-three-qubit}~\cite{lewis2026}, with all copyright and license headers preserved verbatim. Five ported \texttt{OQP15/GB/} files retain their upstream \texttt{linter.unusedSectionVars false} option.
+  \item Theorem~\ref{thm:gap} (\id{appt\_entangled\_interior\_gap}) bounds every entangled $\APPT$ state away from both the state and $\PPT$ boundaries without asserting that entangled $\APPT$ states exist.
+  \item Theorem~\ref{thm:sinkhorn} (\id{sinkhorn\_breaks\_appt\_3x3}) certifies the exact sealed existential statement (an invertible local filter $A\otimes B$ taking an $\APPT$ state to a separable non-$\APPT$ state without requiring balanced marginals in Lean); the balanced-marginal Sinkhorn counterexample is verified separately in \texttt{deliverable/verify\_matrix\_cert.py} outside Lean.
+\end{enumerate}
+\end{remark}
+
+\section{Summary of the 14 Certified Theorems}
+
+All 14 comparator declarations in \texttt{Challenge.lean} / \texttt{comparator.json} live in namespace \texttt{OpenQuantum\allowbreak Problem15} and use exact Euclidean unit vectors $\langle v,v\rangle=1$ (\id{star v} $\cdot$ \id{v = 1}) throughout. Table~\ref{tab:theorems} summarizes the audited suite.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{8.2cm}@{}}
+\toprule
+\# & Lean Declaration & Certified Matrix-Level Statement \\
+\midrule
+1 & \id{purity\_beyond\_\allowbreak gurvits\_barnum} & $\forall N,M\ge 2,\;\exists\eta>0$: $\APPT$ and $\Tr(\rho^2)\le \frac{1}{NM-1}+\eta\implies \AS$. \\
+2 & \id{singular\_pt\_\allowbreak separable} & $\forall N,M\ge 2$: $\APPT$ and $\det(\rho^\Gamma)=0\implies \mathrm{Separable}$. \\
+3 & \id{appt\_entangled\_\allowbreak interior\_gap} & $\forall N,M\ge 2,\;\exists\varepsilon>0$: entangled $\APPT\implies \lambda_{\min}(\rho),\lambda_{\min}(\rho^\Gamma)\ge\varepsilon$. \\
+4 & \id{spectral\_ratio\_\allowbreak beyond\_kondra} & $\forall 2\le N\le M,\;\exists\eta'>0$: invertible $\PPT$ with $\frac{\lambda_{\max}}{\lambda_{\min}}\le\frac{N+1}{N-1}+\eta'\implies\mathrm{Separable}$. \\
+5 & \id{bp\_frobenius\_sq\_\allowbreak le\_trace\_sq} & $W\in\BP\implies \Tr(W^2)\le (\Tr W)^2$ (ported via \texttt{OQP15/GB/}). \\
+6 & \id{bp\_two\_smallest\_\allowbreak eig\_sum\_3x3} & $W\in\BP_1(\C^3\otimes\C^3)$, $v_1\perp v_2$ unit $\implies \langle v_1|W|v_1\rangle+\langle v_2|W|v_2\rangle\ge -1/\sqrt{2}$. \\
+7 & \id{rank\_two\_two\_\allowbreak level\_as\_3x3} & Rank-2 projector $P$ on $\C^3\otimes\C^3$, $0\le x\le\sqrt{2}\implies \frac{I+xP}{9+2x}\in\AS$. \\
+8 & \id{rank\_two\_two\_level\_\allowbreak not\_appt\_gt\_sqrt2} & $\forall x>\sqrt{2},\;\exists$ rank-2 projector $P$ on $\C^3\otimes\C^3$: $\frac{I+xP}{9+2x}\notin\APPT$. \\
+9 & \id{canonical\_plane\_unique\_\allowbreak supporting\_witness} & Unique $W\in\BP_1(\C^3\otimes\C^3)$ attaining $-1/\sqrt{2}$ on $P_{\mathrm{can}}$ is $(P_\psi)^\Gamma$. \\
+10 & \id{rank\_two\_critical\_\allowbreak spectral\_nbhd\_as} & $\exists\delta>0$: $\APPT$ within spectral Frobenius distance $<\delta$ of $\rho_0\implies\AS$. \\
+11 & \id{contact\_triangle\_no\_\allowbreak bp\_witness\_3x3} & No Hermitian matrix with spectrum within $10^{-5}$ ($\ell_\infty$) of $\conv\{w^{(5)},v^{(7)},v^{(8)}\}$ is in $\BP$ in any eigenbasis. \\
+12 & \id{appt\_witness\_nonneg\_of\_\allowbreak defect\_rank\_le\_max} & $\forall 3\le N\le M$: $W=cI-K\in\BP$ ($K\succeq 0$, $\rank K\le M$) $\implies \Tr(W\rho)\ge 0$ on $\APPT$. \\
+13 & \id{appt\_witness\_nonneg\_\allowbreak superlinear} & $rB_p(r)\le M^2$ ($\Omega(M^2/\log N)$, up to $r=787$ in $100\times 100$) $\implies \Tr(W\rho)\ge 0$ on $\APPT$. \\
+14 & \id{sinkhorn\_breaks\_\allowbreak appt\_3x3} & Explicit invertible $A\otimes B$ sending an $\APPT$ state on $\C^3\otimes\C^3$ to a separable non-$\APPT$ state. \\
+\bottomrule
+\end{tabular}
+\caption{All 14 sealed comparator declarations verified in Lean 4.36.0 (\texttt{0/0/0}).}
+\label{tab:theorems}
+\end{table}
+
+\section{Phase 1: Universal \texorpdfstring{$N\times M$}{N x M} Breakthroughs}
+
+\subsection{Beyond Gurvits--Barnum Purity (Theorems 1 and 5)}
+\begin{theorem}[\id{bp\_frobenius\_sq\_le\_trace\_sq}]\label{thm:frob}
+Every product-positive Hermitian matrix $W$ on $\C^N\otimes\C^M$ satisfies $\Tr(W^2)\le (\Tr W)^2$.
+\end{theorem}
+\begin{theorem}[\id{purity\_beyond\_gurvits\_barnum}]\label{thm:gb}
+For all integers $N,M\ge 2$, there exists $\eta>0$ such that every $\APPT$ density matrix $\rho$ on $\C^N\otimes\C^M$ with $\Tr(\rho^2)\le \frac{1}{NM-1}+\eta$ is absolutely separable.
+\end{theorem}
+
+Theorem~\ref{thm:frob} bridges \id{IsProductPositive} to the ported \texttt{OQP15/GB/} library~\cite{lewis2026,li2026palomar}. Theorem~\ref{thm:gb} strictly surpasses the classical closed ball $\Tr(\rho^2)\le 1/(NM-1)$~\cite{gurvits2002} under $\APPT$ via a self-contained compactness and second-moment argument (avoiding Haar measure theory altogether by using an exact finite discrete 2-design over fourth roots of unity plus axis corrections, yielding $(I+F)/(n(n+1))$ in \texttt{OQP15/Design.lean} and \texttt{OQP15/CompressRotate.lean}):
+\begin{itemize}
+  \item Any putative sequence of entangled $\APPT$ states approaching purity $1/(NM-1)$ extracts a limit $(\rho,W)$ saturating Cauchy--Schwarz and $\|W\|_F=\Tr W=1$, forcing $(NM-1)\rho$ or $(NM-1)\rho^\Gamma$ to equal $I-P_v$ for a unit vector $v$ (\texttt{OQP15/TangentReduction.lean}).
+  \item If $v$ has Schmidt rank $\ge 2$, a Schur face-support construction $H=\langle v,Wv\rangle W-P_{Wv}$ combined with exact mixed-moment averaging and a non-vanishing $2\times 2$ minor on the bilinear chart $\varphi(x,y)=\langle v,x\otimes y\rangle$ forces $H=0$ (\texttt{OQP15/ChartPolar.lean}, \texttt{ChartSpan.lean}, \texttt{ProductMaximum.lean}).
+  \item If $v=e_0\otimes e_0$ is a product vector, simultaneous planar rotation of the cross-block $x$ and partial-transpose cross-block $t$ preserves the secondary coupling while four-phase tests ($1,i,1+i,1-i$) combined with $\APPT$ force a contradiction (\texttt{OQP15/ProductMotion.lean}--\texttt{PurityBeyond.lean}).
+\end{itemize}
+
+\subsection{Beyond Kondra et al.\ and the Singular Boundary Gap (Theorems 2, 3, and 4)}
+\begin{theorem}[\id{spectral\_ratio\_beyond\_kondra}]\label{thm:kondra}
+For all integers $2\le N\le M$, there exists $\eta'>0$ such that every invertible $\PPT$ state $\rho$ on $\C^N\otimes\C^M$ whose eigenvalues lie in $[b,a]$ with $b>0$ and $a/b\le \frac{N+1}{N-1}+\eta'$ is separable.
+\end{theorem}
+\begin{theorem}[\id{singular\_pt\_separable} \& \id{appt\_entangled\_interior\_gap}]\label{thm:gap}
+For all $N,M\ge 2$, every $\APPT$ state with $\det(\rho^\Gamma)=0$ is separable; moreover, there exists $\varepsilon>0$ such that every entangled $\APPT$ state $\rho$ satisfies $\lambda_{\min}(\rho)\ge\varepsilon$ and $\lambda_{\min}(\rho^\Gamma)\ge\varepsilon$.
+\end{theorem}
+
+Theorem~\ref{thm:kondra} strictly extends the closed spectral-ratio bound $(N+1)/(N-1)$~\cite{kondra2026} under ordinary $\PPT$ by certifying the trace-norm bound $\|W\|_1\le N$ for $W\in\BP_1(\C^N\otimes\C^M)$ with equality implying $W^\Gamma\succeq 0$, followed by a witness-descent elimination handling arbitrary multi-dimensional kernels (\texttt{OQP15/KondraBeyond.lean}). Theorem~\ref{thm:gap} combines unitary orbit commutation with $F=(vv^*)^\Gamma$, gradient-rigidity on degenerate eigenspaces (\texttt{OQP15/OrbitFlat.lean}), finite phase averaging over Schmidt pairs, and Theorem~\ref{thm:kondra} on the rectangular complement (\texttt{OQP15/SchmidtGap.lean}).
+
+\subsection{Universal Witness Defect-Rank Exclusions and Local Filtering (Theorems 12, 13, and 14)}
+\begin{theorem}[Linear and superlinear defect-rank exclusions]\label{thm:defect}
+(\id{appt\_\allowbreak witness\_\allowbreak nonneg\_\allowbreak of\_\allowbreak defect\_\allowbreak rank\_\allowbreak le\_\allowbreak max} and \id{appt\_\allowbreak witness\_\allowbreak nonneg\_\allowbreak superlinear}.) Let $3\le N\le M$ and $W=cI-K\in\BP$ with $K\succeq 0$. Then $\Re\Tr(W\rho)\ge 0$ for every $\APPT$ state $\rho$ whenever $\rank K\le M$, or more generally whenever $4\le p\le N$, $q_p=p(p-1)/2\le r$, $p(p+1)/2\le NM-r$, $2r\le (N-1)M$, $\rank K\le r$, and
+\[
+  r\left(4+\sum_{j=5}^{p-1}\frac{4}{j}+\frac{4(r-q_p)}{(p-1)^2}\right) \le M^2.
+\]
+\end{theorem}
+This superlinear criterion scales as $r=\Omega(M^2/\log N)$ (certifying up to $r=13$ in $8\times 8$, $18$ in $10\times 10$, $53$ in $20\times 20$, and $787$ in $100\times 100$) without assuming commutation between $W$ and $\rho$ (\texttt{OQP15/Superlinear.lean}, \texttt{LinearRank.lean}). The special case $N=M=3$ uses a 64-phase fourth-moment contraction (\texttt{OQP15/PhaseMajor.lean}).
+
+\begin{theorem}[\id{sinkhorn\_breaks\_appt\_3x3}]\label{thm:sinkhorn}
+On $\C^3\otimes\C^3$, taking $\rho=I/9\in\APPT$ and $A=B=\operatorname{diag}(3,1,1)$ yields the normalized separable state $\sigma=D\otimes D$ ($D=\operatorname{diag}(9,1,1)/11$), which fails $\APPT$ under the Householder reflection $U=I-\tfrac{2}{5}vv^*$ ($v=|00\rangle-2|11\rangle$), giving value $-294/605<0$ on $(U\sigma U^*)^\Gamma$ against $|01\rangle-|10\rangle$ (\texttt{OQP15/FilterExample.lean}).
+\end{theorem}
+
+\section{Phase 2: Sharpness, Witness Uniqueness, and Contact-Triangle Exclusion}
+
+Let $e_1=\frac{|01\rangle+|10\rangle}{\sqrt{2}}$, $e_2=\frac{|02\rangle+|20\rangle}{\sqrt{2}}$, $P_{\mathrm{can}}=|e_1\rangle\langle e_1|+|e_2\rangle\langle e_2|$, and $\psi=\frac{1}{\sqrt{2}}|00\rangle-\frac{1}{2}(|11\rangle+|22\rangle)$.
+
+\begin{theorem}[Sharpness above $\sqrt{2}$ and witness uniqueness]
+(\id{rank\_\allowbreak two\_\allowbreak two\_\allowbreak level\_\allowbreak not\_\allowbreak appt\_\allowbreak gt\_\allowbreak sqrt2} and \id{canonical\_\allowbreak plane\_\allowbreak unique\_\allowbreak supporting\_\allowbreak witness}.) For every $x>\sqrt{2}$, $(I+xP_{\mathrm{can}})/(9+2x)$ fails $\APPT$ because $\langle\psi|(I+xP_{\mathrm{can}})^\Gamma|\psi\rangle=1-x/\sqrt{2}<0$ (\texttt{OQP15/Sharpness.lean}). Conversely, any unit-trace $W\in\BP_1(\C^3\otimes\C^3)$ attaining $\langle e_1|W|e_1\rangle+\langle e_2|W|e_2\rangle=-1/\sqrt{2}$ is uniquely equal to $(P_\psi)^\Gamma$ (\texttt{OQP15/Rigidity.lean}).
+\end{theorem}
+
+The uniqueness proof (\texttt{OQP15/\allowbreak RigidityBase.lean}--\texttt{Rigidity.lean}) rescales $H=(C\otimes I)W(C\otimes I)$ with $C=\operatorname{diag}(1/\sqrt{2},1,1)$, expresses $\Tr W+\sqrt{2}\Tr(WP_{\mathrm{can}})$ as a positive linear combination of 14 product forms, extracts first-order tangent vanishings across all axes, and closes the remaining diagonal plane using phases $1$ and $i$.
+
+\begin{theorem}[\id{contact\_triangle\_no\_bp\_witness\_3x3}]
+Let $w^{(5)},v^{(7)},v^{(8)}\in\R^9$ be the three sealed rational unit-sum contact spectra in \texttt{Challenge.lean}. No unit-trace Hermitian matrix $W=U\operatorname{diag}(w)U^*$ on $\C^3\otimes\C^3$ (for any $U\in U(9)$, dense or sparse) with $\|w-v\|_\infty\le 10^{-5}$ for some $v\in\conv\{w^{(5)},v^{(7)},v^{(8)}\}$ is product-positive (\texttt{OQP15/TriangleExclusion.lean}).
+\end{theorem}
+
+The Lean proof formalizes an exact 12-point complex Gaussian quadrature matching all 81 bidegree-$(2,2)$ moments (yielding $|b_1|\le\sqrt{3/8}\,N$), establishes a quantitative dichotomy for the product maximum $c>0.529$, proves five degree-5 simplex inequalities via 105 strictly positive rational Bernstein coefficients (\texttt{OQP15/Bernstein.lean}), and derives a 3-dimensional Schur subspace contradiction below $w_3$ (\texttt{OQP15/TriangleFlow.lean}).
+
+\section{Phase 3: Exact Sharp Rank-2 Radius \texorpdfstring{$x\le\sqrt{2}$}{x <= sqrt(2)} and Open Spectral Neighborhood}
+
+\begin{theorem}[Sharp rank-2 two-qutrit threshold and critical neighborhood]
+(\id{bp\_two\_smallest\_\allowbreak eig\_sum\_3x3}, \id{rank\_two\_two\_\allowbreak level\_as\_3x3}, and \id{rank\_two\_critical\_\allowbreak spectral\_nbhd\_as}.) On $\C^3\otimes\C^3$:
+\begin{enumerate}
+  \item Every unit-trace $W\in\BP_1(\C^3\otimes\C^3)$ and every orthonormal pair $v_1,v_2\in\C^9$ satisfy $\langle v_1|W|v_1\rangle+\langle v_2|W|v_2\rangle\ge -1/\sqrt{2}$.
+  \item For every rank-2 orthogonal projector $P$ on $\C^3\otimes\C^3$ and every $0\le x\le\sqrt{2}$, the state $(I+xP)/(9+2x)$ is absolutely separable.
+  \item Setting $\rho_0=(I+\sqrt{2}P_{\mathrm{can}})/(9+2\sqrt{2})$, there exists $\delta>0$ such that every $\APPT$ state $\rho$ on $\C^3\otimes\C^3$ satisfying $\exists U\in U(9),\;\|U\rho U^*-\rho_0\|_F<\delta$ is absolutely separable.
+\end{enumerate}
+\end{theorem}
+
+All three statements are assembled in \texttt{OQP15/RankTwoSharp.lean} completely inside the pure Lean 4.36.0 kernel (zero \texttt{native\_decide}) from four self-contained pillars:
+\begin{enumerate}
+  \item \textbf{Duality and Two-Row Phase Twirl} (\texttt{OQP15/RankTwoDuality.lean}, \texttt{OQP15/Ray.lean}): reduces $\AS$ on $0\le x\le\sqrt{2}$ to showing $(1/\sqrt{2})I+P$ lies in the separable cone for every rank-2 projector $P$, using a singular matrix $Y$ in the 2-plane and a weighted 16-product phase average.
+  \item \textbf{Topological Zero on $S^2$ and Horodecki $2\times 3$ $\PPT$ Sufficiency} (\texttt{OQP15/OddSphere.lean}, \texttt{OQP15/PPTSufficiency.lean}): proves that every continuous odd map $S^2\to\C$ has a zero (via continuous complex-logarithm lifting along the equator), and proves $\PPT\Rightarrow\mathrm{Separable}$ on $\C^2\otimes\C^3$ from scratch following Kraus--Cirac--Lewenstein--Sanpera~\cite{kcls2000} (maximal product-vector subtraction reducing rank sum, plus full rank-case completion).
+  \item \textbf{48-Sector Parallel Fan-Out Exact Integer Certificate} (\texttt{OQP15/Fan/}, \texttt{OQP15/\allowbreak Fan\allowbreak Coverage.lean}, \texttt{OQP15/\allowbreak Fan\allowbreak Scalar.lean}): compresses the closed-cube orbit verification from 3,411,965 raw nodes down to a central local SOS box (margin $>1/25$) plus \textbf{19,455 spatial leaves}, \textbf{119,905 metric filter applications}, and \textbf{149,633 quadratic tests} distributed across \textbf{48 independent parallel Lean modules} (518 joins), verified purely by kernel reduction (\texttt{covered} depends on zero axioms).
+  \item \textbf{Equality Classification and Spectral Neighborhood} (\texttt{OQP15/\allowbreak Orbit\allowbreak Blocked.lean}, \texttt{OQP15/\allowbreak RankTwo\allowbreak Canonical.lean}, \texttt{OQP15/\allowbreak RankTwo\allowbreak Spectral.lean}, \texttt{OQP15/\allowbreak Uniform.lean}): extracts uniqueness of the equality 2-plane up to local unitaries by applying the contact obstruction in both orientations, combines it with Theorem~9 (\id{canonical\_\allowbreak plane\_\allowbreak unique\_\allowbreak supporting\_\allowbreak witness}) and the singular-$\PPT$ exclusion of Theorem~3, and promotes local interior openness to a uniform unitary-orbit spectral neighborhood.
+\end{enumerate}
+
+\section{Formal Verification, Timings, and Reproducibility}
+
+The entire 362-file Lean 4.36.0 project (93,993 lines, 15~MB, 100\% \texttt{module} / \texttt{public import} / \texttt{@[expose] public section}) was verified end-to-end on Colab CPU high-RAM:
+\begin{itemize}
+  \item \textbf{Cold full rebuild} (all 361 proof modules freshly compiled after Mathlib cache and \texttt{Challenge.lean}): \texttt{11 min 35.59 s} (\texttt{13 min 21.78 s} total with preparation).
+  \item \textbf{Canonical 14/14 audit} (\texttt{audit/\allowbreak lean\_\allowbreak audit\_\allowbreak result.json}): \texttt{lake\_\allowbreak build\_rc = 0}, \texttt{audit\_\allowbreak check\_rc = 0}, \texttt{comparator\_rc = 0}, zero proof warnings, zero \texttt{native\_decide}, strictly \texttt{[propext, Classical.choice, Quot.sound]} on all 14 declarations, and 367/367 byte-identical file match between the local repository root and the audited Colab bundle. (Colab lacked \texttt{bwrap} so the local comparator ran with \texttt{--inadvisably-\allowbreak no-sandbox}; Palomar CI runs the sandboxed comparator.)
+  \item \textbf{Standalone Python verifier (outside Lean):} \texttt{python3 -I -B deliverable/\allowbreak verify\_\allowbreak matrix\_\allowbreak cert.py} uses only the Python standard library and independently tests the exact rational certificates, 81 quadrature moments, 105 Bernstein coefficients, balanced-marginal Sinkhorn counterexample, 256 Gaussian-integer $3\times 3$ adjugate identities, 8,505 metric-filter inequalities, and rejects \textbf{82/82 adversarial mutations}.
+\end{itemize}
+
+{\raggedright
+\begin{thebibliography}{99}
+\bibitem{fc15}
+The Formal Conjectures Authors, \emph{Open Quantum Problem 15: Separability from Spectrum}, \texttt{google-deepmind/\allowbreak formal-conjectures} (\texttt{FormalConjectures/\allowbreak OpenQuantumProblems/\allowbreak 15.lean}), Apache-2.0.
+
+\bibitem{gurvits2002}
+L.~Gurvits and H.~Barnum, \emph{Largest separable balls around the maximally mixed bipartite quantum state}, Phys.\ Rev.\ A \textbf{66}, 062311 (2002).
+
+\bibitem{hildebrand2007}
+R.~Hildebrand, \emph{Positive partial transpose from spectra}, Phys.\ Rev.\ A \textbf{76}, 052325 (2007).
+
+\bibitem{horodecki1996}
+M.~Horodecki, P.~Horodecki, and R.~Horodecki, \emph{Separability of mixed states: necessary and sufficient conditions}, Phys.\ Lett.\ A \textbf{223}, 1--8 (1996), \texttt{arXiv:quant-ph/9605038}.
+
+\bibitem{kcls2000}
+B.~Kraus, J.~I.~Cirac, M.~Lewenstein, and A.~Sanpera, \emph{Separability of $2\times N$ composite quantum systems}, Phys.\ Rev.\ A \textbf{61}, 062302 (2000), \texttt{arXiv:quant-ph/9912010}.
+
+\bibitem{kondra2026}
+T.~V.~Kondra et al., \emph{Separability from spectrum via spectral ratios}, \texttt{arXiv:2605.29197} (2026).
+
+\bibitem{songchen2025}
+Song and Chen, \emph{Absolute separability and purity bounds for bipartite states}, \texttt{arXiv:2508.11308} (2025).
+
+\bibitem{tran2026}
+Tran, \emph{Absolute separability of qutrit--qudit states and purity maxima}, \texttt{arXiv:2611.01306} (2026).
+
+\bibitem{li2026palomar}
+W.~Li, \emph{OQP15 Gurvits--Barnum formalization}, Palomar Registry \texttt{PALOMAR-2026-12-08-000017} (\texttt{VictorLiwentao/\allowbreak fc-palomar-proofs}, Apache-2.0, 2026).
+
+\bibitem{lewis2026}
+A.~Lewis, \emph{Lean 4 Gurvits--Barnum and block-positivity library}, \texttt{cmbant/\allowbreak ppt-gme-three-qubit} (MIT License, 2026).
+\end{thebibliography}
+}
+
+\end{document}

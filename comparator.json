@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OpenQuantumProblem15.purity_beyond_gurvits_barnum",
+    "OpenQuantumProblem15.singular_pt_separable",
+    "OpenQuantumProblem15.appt_entangled_interior_gap",
+    "OpenQuantumProblem15.spectral_ratio_beyond_kondra",
+    "OpenQuantumProblem15.bp_frobenius_sq_le_trace_sq",
+    "OpenQuantumProblem15.bp_two_smallest_eig_sum_3x3",
+    "OpenQuantumProblem15.rank_two_two_level_as_3x3",
+    "OpenQuantumProblem15.rank_two_two_level_not_appt_gt_sqrt2",
+    "OpenQuantumProblem15.canonical_plane_unique_supporting_witness",
+    "OpenQuantumProblem15.rank_two_critical_spectral_nbhd_as",
+    "OpenQuantumProblem15.contact_triangle_no_bp_witness_3x3",
+    "OpenQuantumProblem15.appt_witness_nonneg_of_defect_rank_le_max",
+    "OpenQuantumProblem15.appt_witness_nonneg_superlinear",
+    "OpenQuantumProblem15.sinkhorn_breaks_appt_3x3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

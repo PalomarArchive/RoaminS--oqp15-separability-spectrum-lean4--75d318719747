@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <text>
+    <body>
+      <listBibl>
+        <biblFull>
+          <titleStmt>
+            <title xml:lang="en">Matrix-Level Breakthroughs on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4</title>
+            <author role="aut">
+              <persName>
+                <forename type="first">Romain</forename>
+                <surname>Kocupyr</surname>
+              </persName>
+              <email>rkocupyr@gmail.com</email>
+            </author>
+          </titleStmt>
+          <publicationStmt>
+            <availability>
+              <licence target="https://spdx.org/licenses/Apache-2.0">Apache-2.0</licence>
+            </availability>
+          </publicationStmt>
+          <notesStmt>
+            <note type="commentary">Machine-checked Lean 4.36.0 formalization assisted by AI proof agents (Codex/Gemini) and verified deterministically by the Lean 4 kernel and comparator.</note>
+            <note type="url">https://github.com/RoaminS/oqp15-separability-spectrum-lean4</note>
+          </notesStmt>
+          <sourceDesc>
+            <biblStruct>
+              <analytic>
+                <title xml:lang="en">Matrix-Level Breakthroughs on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4</title>
+              </analytic>
+              <monogr>
+                <imprint>
+                  <date type="datePub">2026-12-15</date>
+                </imprint>
+              </monogr>
+            </biblStruct>
+          </sourceDesc>
+          <profileDesc>
+            <langUsage>
+              <language ident="en">English</language>
+            </langUsage>
+            <textClass>
+              <keywords scheme="author">
+                <term xml:lang="en">Lean 4</term>
+                <term xml:lang="en">Formal Verification</term>
+                <term xml:lang="en">Mathlib</term>
+                <term xml:lang="en">Palomar Registry</term>
+                <term xml:lang="en">quant-ph</term>
+                <term xml:lang="en">math.FA</term>
+                <term xml:lang="en">math.OC</term>
+              </keywords>
+              <classCode scheme="halDomain" n="phys.qphy"/>
+              <classCode scheme="halDomain" n="math.math-fa"/>
+              <classCode scheme="halDomain" n="math.math-oc"/>
+              <classCode scheme="halTypology" n="UNDEFINED">Preprint</classCode>
+            </textClass>
+            <abstract xml:lang="en">We present a machine-checked Lean 4 (v4.36.0, Mathlib fc4f59e5, 362 module files, 93,993 lines) formalization unconditionally certifying 14 flagship matrix-level theorems on Open Quantum Problem 15 (the equivalence between absolute positivity under partial transposition, $\APPT$, and absolute separability, $\AS$, for bipartite quantum states), built directly on the six verbatim definitions from google-deepmind/formal-conjectures (OpenQuantumProblems/15.lean). Our kernel-verified results include: (i) a strict strengthening of the Gurvits--Barnum (2002) purity threshold $1/(NM-1)$ by an existential margin $\eta_{N,M}&gt;0$ under $\APPT$ for all fixed $N,M\ge 2$; (ii) separability of every $\APPT$ state with singular partial transpose and a uniform interior gap $\lambda_{\min}(\rho),\lambda_{\min}(\rho^\Gamma)\ge \varepsilon_{N,M}&gt;0$ for all entangled $\APPT$ states; (iii) a strict strengthening of the Kondra et al.\ (2026) spectral-ratio criterion $(N+1)/(N-1)$ under ordinary $\PPT$ for all $2\le N\le M$, including multi-dimensional kernels; (iv) complete closure of the exact sharp rank-2 two-qutrit threshold $x=\sqrt{2}$ for $(I+xP)/(9+2x)$ across every rank-2 orthogonal projector $P$ on $\C^3\otimes\C^3$, equivalently $\langle v_1|W|v_1\rangle+\langle v_2|W|v_2\rangle\ge -1/\sqrt{2}$ for all unit-trace product-positive witnesses $W$, together with sharpness for every $x&gt;\sqrt{2}$, uniqueness of the tangent witness $(P_\psi)^\Gamma$ on the canonical plane, and an open spectral neighborhood around $(I+\sqrt{2}P_{\mathrm{can}})/(9+2\sqrt{2})$ where $\APPT\Rightarrow\AS$---certified inside the pure Lean kernel without native_decide via self-contained Horodecki $2\times 3$ $\PPT$ sufficiency, an $S^2\to\C$ odd-map zero theorem, and a 48-sector parallel exact integer certificate (19,455 leaves, 149,633 quadratic tests); (v) uniform eigenbasis-independent exclusion of a $10^{-5}$-thickened triangle of contact witness spectra on $\C^3\otimes\C^3$ via an exact 12-point Gaussian quadrature and 105 positive degree-5 Bernstein coefficients; (vi) universal linear ($\rank K\le M$) and superlinear ($rB_p(r)\le M^2$, scaling $\Omega(M^2/\log N)$, excluding up to $r=787$ in $100\times 100$) witness defect-rank exclusions for all $3\le N\le M$; and (vii) an explicit invertible local filter counterexample breaking $\APPT$ while preserving separability. All 361 proof modules compile with zero warnings, zero sorry, zero native_decide, and exclusively the standard axioms [propext, Classical.choice, Quot.sound]. The general Open Quantum Problem 15 conjecture for arbitrary ranks and dimensions remains open.</abstract>
+          </profileDesc>
+        </biblFull>
+      </listBibl>
+    </body>
+  </text>
+</TEI>

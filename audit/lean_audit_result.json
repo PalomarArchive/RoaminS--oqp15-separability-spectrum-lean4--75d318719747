@@ -1,0 +1,91 @@
+{
+  "ok": true,
+  "lean_root": "/content/math_work/fc_oqp15_matrix_cert_v1_work/lean_project",
+  "warm_mode": true,
+  "warm_cache_hit": true,
+  "sync_stats": {
+    "changed": 0,
+    "unchanged": 988,
+    "removed": 0
+  },
+  "targets": [],
+  "cache_get_rc": 0,
+  "lake_build_rc": 0,
+  "audit_check_rc": 0,
+  "comparator_rc": 0,
+  "forbidden_hits": [],
+  "axioms_by_theorem": {
+    "OpenQuantumProblem15.purity_beyond_gurvits_barnum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.singular_pt_separable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.appt_entangled_interior_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.spectral_ratio_beyond_kondra": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.bp_frobenius_sq_le_trace_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.bp_two_smallest_eig_sum_3x3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.rank_two_two_level_as_3x3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.rank_two_two_level_not_appt_gt_sqrt2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.canonical_plane_unique_supporting_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.rank_two_critical_spectral_nbhd_as": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.contact_triangle_no_bp_witness_3x3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.appt_witness_nonneg_of_defect_rank_le_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.appt_witness_nonneg_superlinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "OpenQuantumProblem15.sinkhorn_breaks_appt_3x3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "bad_axioms": {},
+  "elapsed_seconds": 684.93
+}

@@ -1,0 +1,42 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "name": "Matrix-Level Breakthroughs on Open Quantum Problem 15 (Separability from Spectrum) in Lean 4",
+  "description": "Machine-checked Lean 4 (v4.36.0, Mathlib fc4f59e5, 362 module files, 93,993 lines) formalization unconditionally certifying 14 flagship matrix-level theorems on Open Quantum Problem 15 (separability from spectrum) built directly on the six verbatim definitions IsDensityMatrix, partialTranspose, IsPPT, IsSeparable, IsAbsolutelySeparable, and IsAbsolutelyPPT from google-deepmind/formal-conjectures (FormalConjectures/OpenQuantumProblems/15.lean): (1) purity_beyond_gurvits_barnum strictly surpassing the Gurvits-Barnum (2002) purity ball 1/(N*M - 1) by an existential margin eta > 0 under IsAbsolutelyPPT for all N, M >= 2; (2) singular_pt_separable and (3) appt_entangled_interior_gap showing that every APPT state with singular partial transpose is separable and every entangled APPT state stays uniformly strictly inside the state and PPT cones for all N, M >= 2; (4) spectral_ratio_beyond_kondra strictly extending the Kondra et al. (2026) spectral-ratio threshold (N + 1)/(N - 1) under ordinary PPT for all 2 <= N <= M (including multiple kernels); (5) bp_frobenius_sq_le_trace_sq (Tr(W^2) <= (Tr W)^2 for product-positive W, ported from OQP15/GB/); (6)-(10) exact sharp rank-2 two-qutrit threshold x = sqrt(2): bp_two_smallest_eig_sum_3x3 (lower bound -1/sqrt(2)), rank_two_two_level_as_3x3 (absolute separability of (I+xP)/(9+2x) for every rank-2 projector P and 0 <= x <= sqrt(2), certified inside the pure Lean kernel without native_decide via self-contained Horodecki 2x3 PPT sufficiency, an S^2 odd-map zero theorem, and a 48-sector parallel fan-out exact integer certificate of 19,455 leaves and 149,633 quadratic tests), rank_two_two_level_not_appt_gt_sqrt2 (sharp failure of APPT for every x > sqrt(2)), canonical_plane_unique_supporting_witness (uniqueness of (P_psi)^Gamma on the canonical plane), and rank_two_critical_spectral_nbhd_as (open spectral neighborhood of (I + sqrt(2) P_can)/(9 + 2 sqrt(2)) where APPT implies AS); (11) contact_triangle_no_bp_witness_3x3 uniformly excluding the 10^-5-thickened contact witness triangle conv{w^(5), v^(7), v^(8)} for arbitrary eigenbases via a 12-point exact Gaussian quadrature and 105 positive degree-5 Bernstein coefficients; (12)-(13) universal linear (rank K <= M) and superlinear (r * B_p(r) <= M^2, scaling Omega(M^2/log N), up to r = 787 in 100x100) witness defect-rank exclusions for all 3 <= N <= M; and (14) sinkhorn_breaks_appt_3x3 certifying an explicit invertible local filter A kron B mapping an APPT state on C^3 kron C^3 to a separable non-APPT state. The general Open Quantum Problem 15 conjecture remains open for arbitrary ranks and dimensions.",
+  "version": "v1.0.0",
+  "datePublished": "2026-12-15",
+  "license": "https://spdx.org/licenses/Apache-2.0",
+  "programmingLanguage": [
+    "Lean 4",
+    "Python"
+  ],
+  "runtimePlatform": "leanprover/lean4:v4.36.0",
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Romain",
+      "familyName": "Kocupyr"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "Formal Verification",
+    "Mathlib",
+    "Palomar Registry",
+    "quant-ph",
+    "math.FA",
+    "math.OC",
+    "81P40",
+    "81P45",
+    "15B57",
+    "52A20"
+  ],
+  "developmentStatus": "active",
+  "codeRepository": "https://github.com/RoaminS/oqp15-separability-spectrum-lean4",
+  "url": "https://github.com/RoaminS/oqp15-separability-spectrum-lean4",
+  "softwareHelp": {
+    "@type": "CreativeWork",
+    "name": "Comparator-checked Lean 4 formalization (14 declarations)",
+    "url": "https://github.com/RoaminS/oqp15-separability-spectrum-lean4/blob/main/paper/PAPER_NOTE.pdf"
+  }
+}
