@@ -28,11 +28,16 @@ project:
     every x > sqrt(2)), canonical_plane_unique_supporting_witness (uniqueness of (P_psi)^Gamma on
     the canonical plane), and rank_two_critical_spectral_nbhd_as (open spectral neighborhood of
     (I + sqrt(2) P_can)/(9 + 2 sqrt(2)) where APPT implies AS);
-    (11) contact_triangle_no_bp_witness_3x3 uniformly excluding the 10^-5-thickened contact
-    witness triangle conv{w^(5), v^(7), v^(8)} for arbitrary eigenbases via a 12-point exact
-    Gaussian quadrature and 105 positive degree-5 Bernstein coefficients;
-    (12)-(13) universal linear (rank K <= M) and superlinear (r * B_p(r) <= M^2, scaling
-    Omega(M^2/log N), up to r = 787 in 100x100) witness defect-rank exclusions for all 3 <= N <= M;
+    (11) contact_triangle_no_bp_witness_3x3 uniformly excluding unit-trace Hermitian matrices
+    (sum_i w_i = 1) whose spectrum lies within 10^-5 (l_infty) of the contact witness triangle
+    conv{w^(5), v^(7), v^(8)} for arbitrary eigenbases via a 12-point exact Gaussian quadrature
+    and 105 positive degree-5 Bernstein coefficients;
+    (12)-(13) universal linear (3 <= N <= M, rank K <= M) and superlinear witness defect-rank
+    exclusions (4 <= p <= N <= M, head/tail bounds p(p - 1)/2 <= r and p(p + 1)/2 <= N*M - r,
+    linear cap 2*r <= (N - 1)*M, and harmonic budget r * B_p(r) <= M^2, attaining Omega(M^2/log N)
+    in the proportional dimension regime N <= M = O(N) such as square systems N = M, e.g. up to
+    r = 787 in 100x100, while 2*r <= (N - 1)*M caps r linearly at floor((N - 1)*M/2) for fixed N
+    as M -> infinity);
     and (14) sinkhorn_balanced_breaks_appt_3x3 certifying in Lean an explicit exact-rational
     invertible diagonal filter A kron B mapping an absolutely separable Gurvits-Barnum state
     (purity 87484517/701879049 < 1/8) to a separable state sigma with exact balanced maximally
@@ -165,13 +170,20 @@ scope:
     IsAbsolutelySeparable) for arbitrary ranks and dimensions. Theorem 3 does not assert the
     existence of entangled APPT states. Theorem 5 reuses the ported OQP15/GB/ Frobenius bound
     (Antony Lewis MIT / Wentao Li PALOMAR-2026-12-08-000017), and five ported OQP15/GB/ files
-    retain their upstream linter.unusedSectionVars false option. Theorem 14
+    retain their upstream linter.unusedSectionVars false option. Theorem 13
+    (appt_witness_nonneg_superlinear) requires 4 <= p <= N <= M, head/tail size bounds
+    p(p - 1)/2 <= r and p(p + 1)/2 <= N*M - r, the cap 2*r <= (N - 1)*M, and r * B_p(r) <= M^2,
+    attaining Omega(M^2/log N) in the proportional regime N <= M = O(N) (e.g. N = M) while being
+    capped linearly at floor((N - 1)*M/2) for fixed N as M -> infinity. Theorem 14
     (sinkhorn_balanced_breaks_appt_3x3 in OQP15/TrueSinkhorn.lean) formally enforces both
     exact marginal-balancing equations Tr_B(sigma) = (1/3) I_3 and Tr_A(sigma) = (1/3) I_3 inside
-    the Lean kernel without claiming iterative Sinkhorn convergence. Zero sorry_count and empty
-    axioms refer specifically to the 361 checked proof modules (Solution.lean, OQP15.lean,
-    OQP15/**/*.lean), which compile with zero warnings and zero native_decide; Challenge.lean
-    intentionally contains 14 deliberate sorry stubs as the Palomar comparator audit surface.
+    the Lean kernel without claiming iterative Sinkhorn convergence. Here scope.sorry_count: 0
+    refers specifically to the 361 checked proof modules (Solution.lean, OQP15.lean,
+    OQP15/**/*.lean), which compile with zero warnings and zero native_decide (Challenge.lean
+    intentionally contains 14 deliberate sorry stubs as the Palomar comparator audit surface).
+    The empty scope.axioms: [] list records zero additional/non-standard axioms; all 14 checked
+    proofs depend exclusively on Lean 4's three standard axioms propext, Classical.choice, and
+    Quot.sound (as listed in comparator.json permitted_axioms and audit/lean_audit_result.json).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
